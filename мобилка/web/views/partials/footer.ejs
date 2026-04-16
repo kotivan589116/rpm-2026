@@ -1,0 +1,22 @@
+<footer>
+<div class="container flex">
+    <nav>
+        <ul class="flex list-reset menu">
+            <li class="menu-item"><a href="/masters"><img src="/img/master.svg" alt=""></a></li>
+            <li class="menu-item"><a href="/yslugi"><img src="/img/ysl.svg" alt=""></a></li>
+            <li class="menu-item"><a href="/user/appointment"><img src="/img/app.svg" alt=""></a></li>
+        </ul>
+        </nav>
+</div>
+</footer>
+<script>
+const currentPath = window.location.pathname;
+
+document.querySelectorAll('.menu-item').forEach(item => {
+    const link = item.querySelector('a');
+    if (link && link.getAttribute('href') === currentPath) {
+        item.classList.add('active');
+    }
+});
+</script>
+</html>

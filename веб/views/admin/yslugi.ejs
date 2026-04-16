@@ -1,0 +1,217 @@
+<%- include('../partials/lk-header') %>
+<dialog id="dialog">
+    <div class="close-right">
+    <button class="login-cls" onclick="closeDialog()">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.01502 10.7131L15.9288 17.6269C16.1593 17.8495 16.468 17.9727 16.7885 17.9699C17.1089 17.9671 17.4154 17.8386 17.642 17.612C17.8686 17.3854 17.9972 17.0789 18 16.7584C18.0027 16.438 17.8796 16.1293 17.6569 15.8988L10.7432 8.98498L17.6569 2.07121C17.8796 1.84071 18.0027 1.53199 18 1.21154C17.9972 0.891095 17.8686 0.584562 17.642 0.357963C17.4154 0.131365 17.1089 0.0028308 16.7885 4.62009e-05C16.468 -0.0027384 16.1593 0.120449 15.9288 0.343075L9.01502 7.25684L2.10125 0.343075C1.86971 0.125952 1.56278 0.00742745 1.24541 0.012581C0.928031 0.0177346 0.625112 0.146162 0.400744 0.370689C0.176376 0.595215 0.0481627 0.898225 0.0432336 1.2156C0.0383046 1.53298 0.157046 1.83983 0.374333 2.07121L7.28688 8.98498L0.373111 15.8988C0.256382 16.0115 0.163276 16.1464 0.0992235 16.2955C0.0351712 16.4446 0.0014563 16.6049 4.61452e-05 16.7672C-0.00136401 16.9295 0.0295585 17.0904 0.0910099 17.2406C0.152461 17.3908 0.243211 17.5273 0.357963 17.642C0.472715 17.7568 0.609172 17.8475 0.759371 17.909C0.90957 17.9704 1.0705 18.0014 1.23278 18C1.39506 17.9985 1.55543 17.9648 1.70454 17.9008C1.85365 17.8367 1.98851 17.7436 2.10125 17.6269L9.01502 10.7131Z" fill="white"/>
+        </svg>
+    </button>
+    </div>
+    <div class="add-yslugi-form">
+        <h2 class="add-ysl-head">Добавить услугу</h2>
+        <form action="/admin/yslugi/add" class="profile-fields" method="post" enctype="multipart/form-data">
+            <div class="input-wrapper">
+                <label for="name">Услуга</label>
+                <input type="text" id="name" name="name" placeholder="Введите услугу" autocomplete="off">
+            </div>
+            <div class="input-wrapper">
+                <label for="category">Категория</label>
+                <input type="text" name="category" placeholder="Введите категория" list="category" autocomplete="off">
+                <datalist id="category">
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category.name  %>"></option>
+                    <% }); %>
+                </datalist>
+            </div>
+            
+            <div class="input-wrapper">
+                <label for="duration">Продолжительность (мин)</label>
+                <input type="int" id="duration" name="duration" placeholder="Время услуги" autocomplete="off">
+            </div>
+            <div class="input-wrapper" style="margin-bottom: 5px;">
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" placeholder="Описание" autocomplete="off"></textarea>
+            </div>
+            <div class="input-wrapper">
+                <label for="price">Стоимость</label>
+                <input type="number" id="price" name="price" placeholder="Введите стоимость" autocomplete="off">
+            </div>
+            <div class="input-wrapper">
+                <label for="image">Изображение услуги</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+            <div class="select-perechen">Мастера оказывающие услугу:</div>
+            <ul class="flex list-reset master-spisok">
+                <% masters.forEach(master => { %>
+                <li class="select-item">
+                    <div class="flex select-master">
+                        <input type="checkbox" name="master_id" class="checkbox-input" value="<%= master.id %>">
+                        <img src="<%= master.ava %>" alt="" class="select-img">
+                        <div>
+                            <div><%= master.name %></div>
+                            <div class="select-job"><%= master.type %></div>
+                        </div>
+                    </div>
+                </li>
+                <% }); %>
+            </ul>
+            <button class="add-ysl-btn" type="submit">Добавить</button>
+        </form>
+    </div>
+</dialog>
+
+<dialog id="editDialog">
+    <div class="close-right">
+    <button class="login-cls" onclick="closeEditDialog()">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.01502 10.7131L15.9288 17.6269C16.1593 17.8495 16.468 17.9727 16.7885 17.9699C17.1089 17.9671 17.4154 17.8386 17.642 17.612C17.8686 17.3854 17.9972 17.0789 18 16.7584C18.0027 16.438 17.8796 16.1293 17.6569 15.8988L10.7432 8.98498L17.6569 2.07121C17.8796 1.84071 18.0027 1.53199 18 1.21154C17.9972 0.891095 17.8686 0.584562 17.642 0.357963C17.4154 0.131365 17.1089 0.0028308 16.7885 4.62009e-05C16.468 -0.0027384 16.1593 0.120449 15.9288 0.343075L9.01502 7.25684L2.10125 0.343075C1.86971 0.125952 1.56278 0.00742745 1.24541 0.012581C0.928031 0.0177346 0.625112 0.146162 0.400744 0.370689C0.176376 0.595215 0.0481627 0.898225 0.0432336 1.2156C0.0383046 1.53298 0.157046 1.83983 0.374333 2.07121L7.28688 8.98498L0.373111 15.8988C0.256382 16.0115 0.163276 16.1464 0.0992235 16.2955C0.0351712 16.4446 0.0014563 16.6049 4.61452e-05 16.7672C-0.00136401 16.9295 0.0295585 17.0904 0.0910099 17.2406C0.152461 17.3908 0.243211 17.5273 0.357963 17.642C0.472715 17.7568 0.609172 17.8475 0.759371 17.909C0.90957 17.9704 1.0705 18.0014 1.23278 18C1.39506 17.9985 1.55543 17.9648 1.70454 17.9008C1.85365 17.8367 1.98851 17.7436 2.10125 17.6269L9.01502 10.7131Z" fill="white"/>
+        </svg>
+    </button>
+    </div>
+    <div class="add-yslugi-form">
+        <h2 class="add-ysl-head">Редактировать услугу</h2>
+        <form action="/admin/yslugi/update" class="profile-fields" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="id" id="editServiceId">
+            <div class="input-wrapper">
+                <label for="editName">Услуга</label>
+                <input type="text" id="editName" name="name" autocomplete="off" placeholder="Введите услугу">
+            </div>
+            <div class="input-wrapper">
+                <label for="editCategory">Категория</label>
+                <input type="text" id="editCategory" name="category" placeholder="Введите категорию" list="editCategoryList" autocomplete="off">
+                <datalist id="editCategoryList">
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category.name %>"></option>
+                    <% }); %>
+                </datalist>
+            </div>
+            <div class="input-wrapper">
+                <label for="editDuration">Продолжительность</label>
+                <input type="text" id="editDuration" name="duration" autocomplete="off" placeholder="Время услуги">
+            </div>
+            <div class="input-wrapper" style="margin-bottom: 5px;">
+                <label for="editDescription">Описание</label>
+                <textarea id="editDescription" name="description" autocomplete="off" placeholder="Описание"></textarea>
+            </div>
+            <div class="input-wrapper">
+                <label for="editPrice">Стоимость</label>
+                <input type="text" id="editPrice" name="price" autocomplete="off" placeholder="Введите стоимость">
+            </div>
+            <div class="input-wrapper">
+                <label for="editImage">Изображение услуги</label>
+                <input type="file" id="editImage" name="image" accept="image/*">
+            </div>
+            <div class="select-perechen">Мастера оказывающие услугу:</div>
+            <ul class="flex list-reset master-spisok">
+                <% masters.forEach(master => { %>
+                <li class="select-item">
+                    <div class="flex select-master">
+                        <input type="checkbox" name="master_id" class="checkbox-input" value="<%= master.id %>">
+                        <img src="<%= master.ava %>" alt="" class="select-img">
+                        <div>
+                            <div><%= master.name %></div>
+                            <div class="select-job"><%= master.type %></div>
+                        </div>
+                    </div>
+                </li>
+                <% }); %>
+            </ul>
+            <button class="add-ysl-btn" type="submit">Обновить</button>
+        </form>
+    </div>
+</dialog>
+
+<script>
+    const dialog = document.getElementById('dialog');
+    const editDialog = document.getElementById('editDialog');
+    
+    function openDialog() {
+        dialog.showModal();
+        document.body.classList.add('no-scroll');
+    }
+
+    function closeDialog() {
+        dialog.close();
+        document.body.classList.remove('no-scroll');
+    }
+    
+    function openEditDialog(serviceId, name, category, duration, description, price, mastersStr, imageUrl) {
+        document.getElementById('editServiceId').value = serviceId;
+        document.getElementById('editName').value = name;
+        document.getElementById('editCategory').value = category || '';
+        document.getElementById('editDuration').value = duration;
+        document.getElementById('editDescription').value = description;
+        document.getElementById('editPrice').value = price;
+
+        document.querySelectorAll('#editDialog .checkbox-input').forEach(cb => {
+            cb.checked = false;
+        });
+        const selectedMasters = mastersStr ? mastersStr.split(',').map(Number) : [];
+        
+        if (selectedMasters && Array.isArray(selectedMasters)) {
+            selectedMasters.forEach(masterId => {
+                const checkbox = document.querySelector(`#editDialog .checkbox-input[value="${masterId}"]`);
+                if (checkbox) checkbox.checked = true;
+            });
+        }
+
+        editDialog.showModal();
+        document.body.classList.add('no-scroll');
+    }
+
+    function closeEditDialog() {
+        editDialog.close();
+        document.body.classList.remove('no-scroll');
+    }
+</script>
+
+<body>
+    <div class="container">
+    <main>
+        <section>
+            <div class="user-add flex">
+                <h2>Список услуг</h2>
+                <button onclick="openDialog()">
+                    <img src="/img/plus.svg">
+                    Добавить услугу
+                </button>
+            </div>
+            <div class="s-yslugi" style="padding: 20px;">
+                <% services.forEach(service => { %>
+                    <div class="yslugi-card flex">
+                        <div class="yslugi-inf">
+                            <div class="yslugi-title"><%= service.name %></div>
+                            <p><%= service.description %></p>
+                        </div>
+                        <div class="yslugi-dop">
+                            <div class="flex">
+                                <div class="ysl-price">
+                                    <div class="ysl-cena"><%= service.duration %></div>
+                                    <div class="ysl-stoimost">Сеанс по времени:</div>
+                                </div>
+                                <div class="ysl-time">
+                                    <div class="ysl-clock"><%= service.price %> ₽</div>
+                                    <div class="ysl-vrem">Стоимость</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex ysl-action">
+                            <button type="button" class="user-ed" style="margin-right: 20px;"
+                            onclick='openEditDialog("<%= service.id %>", "<%= service.name %>", "<%= service.category %>", "<%= service.duration %>", "<%= service.description %>", "<%= service.price %>", "<%= service.selectedMasters %>", "<%= service.image_url %>")'>
+                                <img src="/img/edit.png" alt="">
+                            </button>
+                            <form action="/admin/yslugi/delete/<%= service.id %>" method="post">
+                            <button class="delete-info">
+                                <img src="/img/close.svg" alt="">
+                            </button>
+                            </form>
+                        </div>
+                    </div>
+                    <% }); %>
+            </div>
+        </section>
+    </main>
+    </div>
+</body>
+<footer></footer>
+</html>

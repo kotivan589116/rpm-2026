@@ -1,0 +1,771 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer
+}
+.logo{
+    font-size: 24px;
+    font-weight: 800;
+}
+button{
+    font-family: "Manrope", sans-serif;
+    cursor: pointer;
+    border: none;
+}
+button:disabled{
+   opacity: 0.5;
+}
+textarea{
+    font-family: "Manrope", sans-serif;
+}
+.flex {
+    display: flex;
+}
+.list-reset {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+body {
+    font-family: "Manrope", sans-serif;
+    background-image: url(/img/admin-bg.png);
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-color: #1A1C1F;
+    color: #FFFFFF;
+    font-size: 18px;
+    padding: 60px 0;
+}
+section {
+    margin-bottom: 120px;
+}
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.list-reset {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* profile */
+.profile-form {
+    background: #313131;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+.profile-input{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.input-wrapper {
+    position: relative;
+    width: 32.8%;
+}
+.profile-fields label{
+    font-size: 12px;
+    display: block;
+    color: #9A9A9A;
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    z-index: 999;
+}
+
+.input-wrapper input,
+.input-wrapper select{
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    line-height: 1.4em;
+    background: #1A1C1F;
+    color: #fff;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+    width: 100%;
+    padding: 28px 20px 12px 20px;
+}
+.input-wrapper #new_password,
+.input-wrapper #verifyPassword{
+    padding-right: 80px;
+}
+.profile-form .input-wrapper:not(:nth-last-child(-n+3)){
+    margin-bottom: 15px;
+}
+
+.profile-btn {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: #58B05E;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.profile-footer{
+    text-align: right;
+}
+.profile-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 100%;
+    margin-bottom: 30px;
+}
+/*s-yslugi*/
+.s-yslugi {
+    background: #313131;
+    border-radius: 20px;
+}
+.ysl-search {
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    line-height: 1.4em;
+    border-radius: 20px;
+    color: #fff;
+    background: #313131;
+    padding: 20px 20px 20px 50px;
+    width: 100%;
+    align-items: center;
+    border: none;
+}
+.search-form{
+    position: relative;
+}
+.search-btn {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    z-index: 999;
+    background: none;
+}
+.inf-yslugi {
+    padding: 20px;
+}
+.yslugi-filter {
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    color: #FFFFFF;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #7D7D7D;
+}
+.yslugi-filter:hover {
+    transition: all 0.3s linear;
+    color: #58B05E;
+    font-weight: 600;
+    border: 1px solid #58B05E;
+}
+.yslugi-filter:not(:last-child) {
+    margin-right: 7px;
+}
+.filter-ysl{
+    margin-bottom: 30px;
+}
+.yslugi-card {
+    justify-content: space-between;
+    background: #1A1E1F;
+    padding: 20px;
+    border-radius: 10px;
+}
+.yslugi-card:not(:last-child){
+    margin-bottom: 20px;
+}
+.ysl-price {
+    margin-right: 30px;
+}
+.ysl-cena,
+.ysl-clock {
+    margin-bottom: 4px;
+}
+.ysl-vrem,
+.ysl-stoimost {
+    color: #9A9A9A;
+    font-size: 14px;
+}
+.ysl-time {
+    margin-right: 45px;
+}
+.ysl-btn{
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    height: auto;
+    color: #58B05E;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.yslugi-title {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.yslugi-dop {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+/*s-masers*/
+.rating-info {
+    flex-direction: column;
+    justify-content: space-between;
+}
+.master-type {
+    margin-bottom: 4px
+}
+.master-rating .rating-area {
+    top: 0px;
+    right: 0px;
+    left: 0px;
+    width: 100%;
+    display: block;
+    position: relative;
+}
+.master-rating .rating-result span {
+    line-height: 15px;
+    font-size: 24px;
+}
+.master-card {
+    background: #313131;
+    padding: 30px;
+    border-radius: 20px;
+    justify-content: space-between;
+}
+.master-card:not(:last-child) {
+    margin-bottom: 10px;
+}
+.user-info {
+    margin-bottom: 30px;
+    align-items: center;
+}
+.user-info img,
+.app-master img
+{
+    object-fit: cover;
+    border-radius: 100%;
+    width: 80px;
+    height: 80px;
+}
+.master-info {
+    margin: auto 0;
+    margin-left: 20px;
+}
+.master-name {
+    margin-bottom: 4px;
+}
+.master-type,
+.select-info {
+    font-size: 14px;
+    color: #9A9A9A;
+}
+.master-zapic {
+    margin-bottom: 10px;
+}
+.av-time input[type="radio"] {
+    display: none;
+}
+.av-time:has(input[type="radio"]:checked) {
+    border-color: #4CAF50;
+    color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+.av-time {
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    color: #fff;
+    background: none;
+    border: 1px solid #7D7D7D;
+    border-radius: 6px;
+    padding: 5px;
+}
+.av-time:not(:last-child){
+    margin-right: 7px;
+}
+
+/* calendar */
+.ui-widget-content{
+    font-family: "Manrope", sans-serif!important;
+    background: #313131!important;
+    border: 1px solid #58B05E!important;
+}
+.ui-widget-header{
+    background: transparent!important;
+    color: #fff!important;
+    padding: 0px!important;
+    border: none!important;
+}
+.ui-state-default{
+    width: 33px;
+    height: 33px;
+    border: none!important;
+    background: transparent!important;
+    border-radius: 100%;
+    color: #fff!important;
+    font-size: 18px!important;
+    text-align: center!important;
+}
+.ui-state-hover {
+    border: none!important;
+    background: #58B05E!important;
+    transition: all 0.3s linear;
+}
+.ui-state-active{
+    border: none!important;
+    background: #58B05E!important;
+    transition: all 0.3s linear;
+}
+.ui-datepicker th{
+    color: #fff;
+    font-size: 18px!important;
+    font-weight: 400!important;
+}
+.ui-datepicker {
+    padding: 40px 30px!important;
+}
+.ui-corner-all {
+    border-radius: 20px!important;
+}
+
+.ui-datepicker-month,
+.ui-datepicker-year {
+    font-size: 24px;
+    font-weight: 600;
+}
+.ui-datepicker table {
+    margin: 0!important;
+}
+.ui-datepicker .ui-datepicker-next,
+.ui-datepicker .ui-datepicker-prev{
+    width: 1.25em!important;
+    height: 1.85em!important;
+}
+
+.ui-icon-circle-triangle-e,
+.ui-icon-circle-triangle-w{
+    background-position: center!important;
+}
+
+.ui-icon-circle-triangle-e{
+    background-image: url("/img/arrow-r.svg")!important;
+}
+.ui-icon-circle-triangle-w{
+    background-image: url("/img/arrow-l.svg")!important;
+}
+.ui-datepicker-next-hover,
+.ui-datepicker-prev-hover{
+    background: none!important;
+    top: 0px!important;
+}
+.ui-datepicker .ui-datepicker-next,
+.ui-datepicker .ui-datepicker-prev{
+    top: 0px!important;
+}
+/* add-yslugi */
+.add-yslugi-form {
+    background: #313131;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 715px;
+}
+.master-spisok {
+    flex-wrap: wrap;
+    margin-bottom: 65px;
+}
+.select-item:not(:last-child){
+    margin-right: 20px;
+}
+.select-item:not(:nth-last-child(-n+3)){
+    margin-bottom: 20px;
+}
+.select-master {
+    align-items: center;
+}
+.select-img {
+    border-radius: 100%;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin: 0 10px 0 15px;
+}
+.select-job{
+    color: #9A9A9A;
+}
+/* Отключаем стандартный стиль чекбокса */
+.checkbox-input {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Стилизация чекбокса */
+.checkbox-input {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 100%;
+    background-color: #7D7D7D;
+    background-image: url("/img/check.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    transition: all 0.15s linear;
+    margin: 0;
+}
+
+/* Оформление состояния checked */
+.checkbox-input:checked{
+    background-color: #58B05E;
+    background-image: url("/img/check.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Эффект нажатия */
+.checkbox-input:active {
+    filter: brightness(90%);
+}
+.add-ysl-btn {
+    background: #58B05E;
+    border-radius: 14px;
+    width: 100%;
+    padding: 18px 0;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+.add-yslugi-form .input-wrapper{
+    width: 100%;
+}
+.profile-fields textarea{
+    border: none;
+    border-radius: 10px;
+    height: 180px;
+    resize: none;
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    line-height: 1.4em;
+    background: #1A1C1F;
+    color: #fff;
+    padding: 28px 20px 12px 20px;
+    width: 100%;
+}
+.add-yslugi-form .input-wrapper:not(:last-child){
+    margin-bottom: 10px;
+}
+.add-yslugi-form .input-wrapper:last-child{
+    margin-bottom: 30px;
+}
+.select-perechen {
+    margin-bottom: 20px;
+}
+.add-ysl-head {
+    margin-bottom: 30px;
+}
+.login-cls {
+    background: #313131;
+    border-radius: 100%;
+    padding: 15px 15px 13px 15px;
+    outline: none;
+    border: none;
+    margin-bottom: 10px;
+}
+.login-cls svg{
+    width: 18px;
+    height: 18px;
+}
+/* add-user */
+.table-wrap {
+    background: #313131;
+    width: 100%;
+    padding: 40px 60px;
+    border-radius: 20px;
+}
+.user-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+.user-table tr {
+    border-bottom: 1px solid #9A9A9A;
+}
+.user-table th{
+    text-align: left;
+    color: #58B05E;
+    font-weight: bold;
+}
+.user-table tr th{
+    padding-bottom: 20px;
+}
+.user-table tr td{
+    padding: 20px 0;
+}
+.delete-info{
+    background: #FF6262;
+    border-radius: 100%;
+    padding: 10px 10px 7px 10px;
+}
+/* rating */
+.text-rew {
+    width: 100%; 
+    height: 300px; 
+    resize: none;
+    border-radius: 30px;
+    padding: 30px;
+    background: #313131;
+    border: none;
+    font-size: 18px;
+    line-height: 1.4em;
+    color: #fff;
+}
+.rew-text {
+    margin-top: 30px;
+}
+.rew-ava {
+    object-fit: cover;
+    border-radius: 100%;
+    width: 80px;
+    height: 80px;
+    margin-top: -80px;
+    margin-bottom: 20px;
+}
+  .appointment-rew {
+    position: relative;
+    display: block;
+    height: 300px;
+  }
+  .rew-button {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+  }
+  .rating-area {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 1;
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  
+  .rating-area input {
+    width: 0;
+  }
+  
+  .rating-area label {
+    font-size: 34px;
+    line-height: 25px;
+    color: lightgray;
+    cursor: pointer;
+  }
+  .rating-area label:not(:first-of-type) {
+    margin-right: 10px;
+  }
+  .rating-area label:before {
+    content: "★";
+  }
+  
+  .rating-area input:checked ~ label {
+    color: gold;
+  }
+  
+  .rating-area label:hover,
+  .rating-area label:hover ~ label {
+    color: gold;
+  }
+  .rew-button,
+  .app-addBtn {
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 20px;
+    border-radius: 14px;
+    background: #58B05E;
+  }
+details > summary {
+    list-style-type: none;
+  }
+  /*appointment*/
+.app-add {
+    text-align: end;
+}
+.app-title {
+    font-weight: bold;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+.app-card a:hover{
+    transition: all 0.3s linear;
+    border: 1px solid #58B05E;
+}
+.past,
+.upcoming {
+    justify-content: space-between;
+    align-items: center;
+    background: #313131;
+    border-radius: 20px;
+    padding: 30px;
+}
+.zapic-u .app-card:not(:last-child),
+.zapic-p .app-card:not(:last-child) {
+    margin-bottom: 10px;
+}
+.zapic-u .app-card:last-child{
+    margin-bottom: 40px;
+}
+.appointment {
+    background: #313131;
+    padding: 20px 40px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+}
+.select-app {
+    margin: auto 0;
+    margin-left: 20px;
+}
+.sel-master,
+.sel-ysl,
+.sel-date {
+    justify-content: space-between;
+    align-items: center;
+}
+.sel-master,
+.sel-ysl {
+    border-bottom: 1px solid #9A9A9A;
+}
+.sel-master,
+.sel-ysl {
+    padding-bottom: 20px;
+}
+.sel-master .user-info{
+    margin: 0;
+}
+.sel-ysl,
+.sel-date {
+    padding-top: 20px;
+}
+
+.menu {
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 44px;
+}
+.menu-item{
+    padding: 14px 20px;
+    background: #313131;
+    border-radius: 14px;
+    font-weight: 500;
+}
+.menu-item:hover{
+    background: #58B05E;
+    transition: all 0.3s linear;
+}
+.menu .flex .menu-item:not(:last-child){
+    margin-right: 10px;
+}
+
+.rating-result span {
+    line-height: 25px;
+	font-size: 34px;
+	color: lightgrey;
+}
+
+.rating-result span:not(:last-child){
+    margin-right: 5px;
+}
+.rating-result > span:before {
+	content: '★';
+}
+.rating-result > span.active {
+	color: gold;
+}
+
+.user-rem,
+.user-ed {
+    background: transparent;
+}
+
+.ysl-action {
+    align-items: end;
+}
+.pass-check {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 20px;
+    margin: auto 0; 
+}
+
+.pass-check button{
+    background: transparent;
+    display: flex;
+    margin-right: 10px;
+}
+
+.pass-check button svg{
+    width: 24px;
+    height: 21px;
+}
+#datepicker {
+    margin-bottom: 20px;
+}
+.morning,
+.day{
+    padding-bottom: 20px;
+}
+
+.morning,
+.day{
+    border-bottom: 1px solid #9A9A9A;
+}
+
+.day,
+.evening{
+    padding-top: 20px;
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+.avatar-upload-btn {
+    position: absolute;
+    right: -10px!important;
+    top: 0!important;
+    left: auto!important;
+    background: #1A1C1F;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex!important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.avatar-upload-btn:hover {
+    background: #0d0e0f;
+    transform: scale(1.1);
+}
+
+.avatar-upload-btn svg {
+    width: 20px;
+    height: 20px;
+}

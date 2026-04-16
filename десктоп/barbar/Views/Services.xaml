@@ -1,0 +1,188 @@
+﻿<!--<Page x:Class="barbar.Views.Services"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="1080" d:DesignWidth="1920"
+      Title="Services"
+      Background="Transparent">
+    <Page.Resources>
+        <Style x:Key="GreenUnderLine" TargetType="Border">
+            <Setter Property="BorderThickness" Value="0 0 0 2"/>
+            <Setter Property="BorderBrush" Value="Green"/>
+            <Setter Property="Padding" Value="0 0 0 1"/>
+            <Setter Property="Margin" Value="10 0 0 10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="ListBoxService" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="118"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Button Style="{StaticResource AddButton}"
+                Click="AddButton_Click">Добавить</Button>
+
+        <Button Style="{StaticResource DeleteButton}"
+                Click="DeleteButton_Click">Удалить</Button>
+        
+        <Button Style="{StaticResource EditButton}"
+                Click="EditButton_Click">Изменить</Button>
+
+        <Button Style="{StaticResource AddCategoryButton}"
+                Click="AddCategoryButton_Click">
+            Добавить категрию
+        </Button>
+
+        --><!-- У барбера --><!--
+        <StackPanel Grid.Row="2" Grid.RowSpan="6" Width="220" HorizontalAlignment="Left" Margin="84 0 50 40">
+            <Border Width="150"
+                    Style="{StaticResource GreenUnderLine}">
+                <TextBlock Text="У барбера" FontSize="30" FontWeight="Bold" Foreground="White"/>
+            </Border>
+            <ListBox x:Name="BarberListBox"
+                     Style="{StaticResource ListBoxService}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayText}" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   TextWrapping="Wrap" 
+                                   Width="210"
+                                   Foreground="White"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        --><!-- У визажиста --><!--
+        <StackPanel Grid.Row="2" Grid.RowSpan="6" Width="220" HorizontalAlignment="Left" Margin="390 0 50 40">
+            <Border Width="185"
+                    Style="{StaticResource GreenUnderLine}">
+                <TextBlock Text="У визажиста" FontSize="30" FontWeight="Bold" Foreground="White"/>
+            </Border>
+            <ListBox x:Name="MakeupListBox"
+                     Style="{StaticResource ListBoxService}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayText}" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   TextWrapping="Wrap" 
+                                   Width="210"
+                                   Foreground="White"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        --><!-- У массажиста --><!--
+        <StackPanel Grid.Row="2" Grid.RowSpan="6" Width="220" HorizontalAlignment="Left" Margin="690 0 50 40">
+            <Border Width="205"
+                    Style="{StaticResource GreenUnderLine}">
+                <TextBlock Text="У массажиста" FontSize="30" FontWeight="Bold" Foreground="White"/>
+            </Border>
+            <ListBox x:Name="MassageListBox"
+                     Style="{StaticResource ListBoxService}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayText}" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   TextWrapping="Wrap" 
+                                   Width="210"
+                                   Foreground="White"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        --><!-- Статус подключения к БД --><!--
+        <TextBlock x:Name="StatusTextBlock" 
+                   Grid.Row="7" Grid.Column="1"
+                   Margin="10 0 0 10"
+                   VerticalAlignment="Bottom"
+                   FontSize="14"
+                   Foreground="Gray"/>
+    </Grid>
+</Page>-->
+<Page x:Class="barbar.Views.Services"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="1080" d:DesignWidth="1920"
+      Title="Services"
+      Background="Transparent">
+    <Page.Resources>
+        <Style x:Key="GreenUnderLine" TargetType="Border">
+            <Setter Property="BorderThickness" Value="0 0 0 2"/>
+            <Setter Property="BorderBrush" Value="Green"/>
+            <Setter Property="Padding" Value="0 0 0 1"/>
+            <Setter Property="Margin" Value="10 0 0 10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="ListBoxService" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MaxHeight" Value="600"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="118"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель с кнопками -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,20,0,0">
+            <Button Style="{StaticResource AddButton}" Click="AddButton_Click" Margin="5">Добавить</Button>
+            <Button Style="{StaticResource DeleteButton}" Click="DeleteButton_Click" Margin="5">Удалить</Button>
+            <Button Style="{StaticResource EditButton}" Click="EditButton_Click" Margin="5">Изменить</Button>
+            <Button Style="{StaticResource AddCategoryButton}" Click="AddCategoryButton_Click" Margin="5">
+                Добавить категорию
+            </Button>
+        </StackPanel>
+
+        <!-- Горизонтальный скролл для всех категорий -->
+        <ScrollViewer Grid.Row="1" 
+                      HorizontalScrollBarVisibility="Auto" 
+                      VerticalScrollBarVisibility="Disabled"
+                      CanContentScroll="True"
+                      Margin="20,10,20,20">
+            <StackPanel x:Name="CategoriesContainer" 
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Left">
+                <!-- Категории будут динамически добавляться сюда -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Статус подключения к БД -->
+        <TextBlock x:Name="StatusTextBlock" 
+                   Grid.Row="1"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left"
+                   Margin="20,0,0,10"
+                   FontSize="14"
+                   Foreground="Gray"/>
+    </Grid>
+</Page>

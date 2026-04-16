@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="/resources/demos/style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+<script src="/js/jquery.ui.datepicker-ru.js"></script>
+<script>
+$( function() {
+  $( "#datepicker" ).datepicker();
+  $.datepicker.setDefaults($.datepicker.regional["ru"]);
+} );
+</script>
+<body>
+    <main>
+        <div class="container">
+            <section>
+                <form action="" method="post">
+                    <div class="master-card">
+                    <div class="input-wrapper profile-fields" style="margin-bottom: 10px;">
+                        <label for="datepicker">Дата записи:</label>
+                        <input type="text" id="datepicker" autocomplete="off" required placeholder="Выберите дату">
+                        <input type="date" name="appointment_date" id="hiddenDate" hidden>
+                    </div>
+                    
+                    <script>
+                    document.querySelector('form').addEventListener('submit', function(e) {
+                        const displayDate = document.getElementById('datepicker').value;
+                        const hiddenDate = document.getElementById('hiddenDate');
+                        
+                        if (displayDate.match(/^\d{2}\.\d{2}\.\d{4}$/)) {
+                            const parts = displayDate.split('.');
+                            hiddenDate.value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                        }
+                    });
+                    </script>
+                    <div class="morning">
+                    <div class="master-zapic">Утро:</div>
+                    <div class="av-clock">
+                        <label class="av-time"><input type="radio" name="appointment_time" value="09:00" required>09:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="10:00" required>10:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="11:00" required>11:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="12:00" required>12:00</label>
+                    </div>
+                    </div>
+                    <div class="day">
+                    <div class="master-zapic">День:</div>
+                    <div class="av-clock">
+                        <label class="av-time"><input type="radio" name="appointment_time" value="13:00" required>13:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="14:00" required>14:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="15:00" required>15:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="16:00" required>16:00</label>
+                    </div>
+                    </div>
+                    <div class="evening">
+                    <div class="master-zapic">Вечер:</div>
+                    <div class="av-clock">
+                        <label class="av-time"><input type="radio" name="appointment_time" value="17:00" required>17:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="18:00" required>18:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="19:00" required>19:00</label>
+                        <label class="av-time"><input type="radio" name="appointment_time" value="20:00" required>20:00</label>
+                    </div>
+                    </div>
+                    </div>
+                    <button type="submit" class="profile-btn">Выбрать время</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+<%- include('../partials/footer') %>

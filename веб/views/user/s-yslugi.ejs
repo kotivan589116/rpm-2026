@@ -1,0 +1,51 @@
+<%- include('../partials/lk-header') %>
+<body>
+    <div class="container">
+    <main>
+        <section>
+            <div class="s-yslugi">
+                <form action="/user/appointment/select-ysluga/<%= appointment.id %>/search" class="flex search-form" style="border-bottom: 1px solid #9A9A9A;" method="post">
+                    <button class="search-btn" type="submit"><img src="/img/search.png" alt=""></button>
+                    <input type="text" name="searchQuery" placeholder="Найти услугу" class="ysl-search" style="border-radius: 20px 20px 0 0;">
+                  </form>
+                <div class="inf-yslugi">
+                    <div class="filter-ysl">
+                        <% categories.forEach(category => { %>
+                            <form action="/user/appointment/select-ysluga/<%= appointment.id %>/search" method="post" style="display:inline-block; margin-bottom: 10px;">
+                                <input type="hidden" value="<%= category.name  %>" name="searchQuery">
+                                <button class="yslugi-filter"><%= category.name  %></button>
+                            </form>
+                        <% }); %>
+                    </div>
+                    <% services.forEach(service => { %>
+                    <div class="yslugi-card flex">
+                        <div class="yslugi-inf">
+                            <div class="yslugi-title"><%= service.name %></div>
+                            <p><%= service.description %></p>
+                        </div>
+                        <div class="yslugi-dop">
+                            <div class="flex">
+                                <div class="ysl-price">
+                                    <div class="ysl-cena"><%= service.price %> ₽</div>
+                                    <div class="ysl-stoimost">Стоимость</div>
+                                </div>
+                                <div class="ysl-time">
+                                    <div class="ysl-clock"><%= service.duration %></div>
+                                    <div class="ysl-vrem">Сеанс по времени:</div>
+                                </div>
+                                <form action="/user/appointment/select-ysluga/<%= appointment.id %>" method="post" class="flex">
+                                    <input type="hidden" name="service_id" value="<%= service.id %>">
+                                    <button type="submit" class="ysl-btn">Добавить</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+</body>
+<footer></footer>
+</html>

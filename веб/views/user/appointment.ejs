@@ -1,0 +1,159 @@
+<%- include('../partials/lk-header') %>
+<body>
+    <div class="container">
+    <main>
+        <section>
+            <form action="/user/appointment/add" method="post" class="app-add">
+                <button type="submit" class="app-addBtn">Записаться</button>
+            </form>
+            <% 
+            const now = new Date();
+            
+            // Разделяем записи на две группы
+            const upcomingAppointments = [];
+            const pastAppointments = [];
+            
+            appointments.forEach(appointment => {
+                if (appointment.valid) {
+                    
+                    // Создаем объект даты записи
+                    const appointmentDateTime = new Date(appointment.appointment_date);
+                    const [hours, minutes] = appointment.appointment_time.split(':');
+                    appointmentDateTime.setHours(parseInt(hours), parseInt(minutes), 0);
+                    
+                    // Сравниваем с текущей датой и временем
+                    if (appointmentDateTime < now) {
+                        pastAppointments.push(appointment);
+                    } else {
+                        upcomingAppointments.push(appointment);
+                    }
+                }
+            });
+            %>
+            
+            <!-- Предстоящие записи -->
+            <% if (upcomingAppointments.length > 0) { %>
+                <h3 class="app-title">Предстоящие</h3>
+                <div class="zapic-u">
+                <% upcomingAppointments.forEach(appointment => { %>
+                    <div class="app-card">
+                    <a href="/user/appointment/add/<%= appointment.id %>" class="flex upcoming">
+                        <div class="app-master flex">
+                            <img src="<%= appointment.master_avatar %>" alt="">
+                            <div class="master-info">
+                                <div class="master-name"><%= appointment.master_name %></div>
+                                <div class="master-type"><%= appointment.master_type %></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena">
+                                <%= new Date(appointment.appointment_date).toLocaleDateString() %>
+                                в <%= appointment.appointment_time %>
+                            </div>
+                            <div class="ysl-stoimost">Запись</div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena"><%= appointment.service_name %></div>
+                            <div class="ysl-stoimost">Услуга</div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena"><%= appointment.service_price %> ₽</div>
+                            <div class="ysl-stoimost">Стоимость</div>
+                        </div>
+                        <div>
+                            <div class="ysl-clock"><%= appointment.service_duration %></div>
+                            <div class="ysl-vrem">Сеанс по времени:</div>
+                        </div>
+                        <form action="/user/appointment/delete/<%= appointment.id %>" method="post">
+                            <button type="submit" class="delete-info">
+                                <img src="/img/close.svg" alt="">
+                            </button>
+                        </form>
+                    </a>
+                </div>
+                <% }); %>
+                </div>
+            <% } %>
+            
+            <!-- Прошедшие записи -->
+            <% if (pastAppointments.length > 0) { %>
+                <h3 class="app-title">Прошедшие</h3>
+                <div class="zapic-p">
+                <% pastAppointments.forEach(appointment => { %>
+                    <details class="app-card">
+                        <summary class="flex past">
+                        <div class="app-master flex">
+                            <img src="<%= appointment.master_avatar %>" alt="">
+                            <div class="master-info">
+                                <div class="master-name"><%= appointment.master_name %></div>
+                                <div class="master-type"><%= appointment.master_type %></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena">
+                                <%= new Date(appointment.appointment_date).toLocaleDateString() %>
+                                в <%= appointment.appointment_time %>
+                            </div>
+                            <div class="ysl-stoimost">Запись</div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena"><%= appointment.service_name %></div>
+                            <div class="ysl-stoimost">Услуга</div>
+                        </div>
+                        <div>
+                            <div class="ysl-cena"><%= appointment.service_price %> ₽</div>
+                            <div class="ysl-stoimost">Стоимость</div>
+                        </div>
+                        <div>
+                            <div class="ysl-clock"><%= appointment.service_duration %></div>
+                            <div class="ysl-vrem">Сеанс по времени:</div>
+                        </div>
+                        </summary>
+                        <% if (!appointment.review_rating && !appointment.review_text) { %>
+                            <form action="/user/appointment/add/review" method="post" style="margin-top: 10px;">
+                                <div class="appointment-rew">
+                                    <textarea class="text-rew" name="text" placeholder="Напишите отзыв"></textarea>
+                                    <div class="rating-area">
+                                        <input type="radio" id="star-5-<%= appointment.id %>" name="rating" value="5">
+                                        <label for="star-5-<%= appointment.id %>" title="Оценка «5»"></label>	
+                                        <input type="radio" id="star-4-<%= appointment.id %>" name="rating" value="4">
+                                        <label for="star-4-<%= appointment.id %>" title="Оценка «4»"></label>    
+                                        <input type="radio" id="star-3-<%= appointment.id %>" name="rating" value="3">
+                                        <label for="star-3-<%= appointment.id %>" title="Оценка «3»"></label>  
+                                        <input type="radio" id="star-2-<%= appointment.id %>" name="rating" value="2">
+                                        <label for="star-2-<%= appointment.id %>" title="Оценка «2»"></label>    
+                                        <input type="radio" id="star-1-<%= appointment.id %>" name="rating" value="1">
+                                        <label for="star-1-<%= appointment.id %>" title="Оценка «1»"></label>
+                                    </div>
+                                    <input type="text" name="appointment_id" value="<%= appointment.id %>" hidden>
+                                    <button type="submit" class="rew-button">Сохранить</button>
+                                </div> 
+                            </form>
+                        <% } else { %>
+                            <div class="appointment-rew" style="margin-top: 10px;">
+                                <textarea class="text-rew"><%= appointment.review_text %></textarea>
+                                <div class="rating-area">
+                                <div class="rating-result">
+                                    <% for(let i = 1; i <= 5; i++) { %>
+                                        <span class="<%= i <= appointment.review_rating ? 'active' : '' %>"></span>
+                                    <% } %>
+                                </div>
+                            </div>
+                                <button class="rew-button" disabled>Отзыв оставлен</button>
+                            </div>
+                        <% } %>
+              </details>
+                <% }); %>
+            </div>
+            <% } %>
+            
+            <!-- Если записей нет вообще -->
+            <% if (upcomingAppointments.length === 0 && pastAppointments.length === 0) { %>
+                <div class="upcoming" style="margin-top: 20px;">Нет записей</div>
+            <% } %>
+        </section>
+    </main>
+    </div>
+</body>
+<footer></footer>
+</html>

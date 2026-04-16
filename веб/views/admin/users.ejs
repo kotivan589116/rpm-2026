@@ -1,0 +1,213 @@
+<%- include('../partials/lk-header') %>
+<dialog id="dialog">
+    <div class="close-right">
+    <button class="login-cls" onclick="closeDialog()">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.01502 10.7131L15.9288 17.6269C16.1593 17.8495 16.468 17.9727 16.7885 17.9699C17.1089 17.9671 17.4154 17.8386 17.642 17.612C17.8686 17.3854 17.9972 17.0789 18 16.7584C18.0027 16.438 17.8796 16.1293 17.6569 15.8988L10.7432 8.98498L17.6569 2.07121C17.8796 1.84071 18.0027 1.53199 18 1.21154C17.9972 0.891095 17.8686 0.584562 17.642 0.357963C17.4154 0.131365 17.1089 0.0028308 16.7885 4.62009e-05C16.468 -0.0027384 16.1593 0.120449 15.9288 0.343075L9.01502 7.25684L2.10125 0.343075C1.86971 0.125952 1.56278 0.00742745 1.24541 0.012581C0.928031 0.0177346 0.625112 0.146162 0.400744 0.370689C0.176376 0.595215 0.0481627 0.898225 0.0432336 1.2156C0.0383046 1.53298 0.157046 1.83983 0.374333 2.07121L7.28688 8.98498L0.373111 15.8988C0.256382 16.0115 0.163276 16.1464 0.0992235 16.2955C0.0351712 16.4446 0.0014563 16.6049 4.61452e-05 16.7672C-0.00136401 16.9295 0.0295585 17.0904 0.0910099 17.2406C0.152461 17.3908 0.243211 17.5273 0.357963 17.642C0.472715 17.7568 0.609172 17.8475 0.759371 17.909C0.90957 17.9704 1.0705 18.0014 1.23278 18C1.39506 17.9985 1.55543 17.9648 1.70454 17.9008C1.85365 17.8367 1.98851 17.7436 2.10125 17.6269L9.01502 10.7131Z" fill="white"/>
+        </svg>
+    </button>
+    </div>
+    <div class="add-yslugi-form">
+        <h2 class="add-ysl-head">Добавить пользователя</h2>
+        <form action="/admin/users/add" class="profile-fields" method="post">
+            <div class="input-wrapper">
+                <label for="login">Логин</label>
+                <input type="text" name="login" placeholder="Введите email">
+            </div>
+            <div class="input-wrapper">
+                <label for="password">Пароль</label>
+                <input type="text" name="password" placeholder="Введите пароль">
+            </div>
+            <div class="input-wrapper">
+                <label for="role">Роль</label>
+                <select name="role" id="addRoleSelect">
+                    <option value="client">Клиент</option>
+                    <option value="master">Мастер</option>
+                    <option value="admin">Админ</option>
+                </select>
+            </div>
+            <!-- ПОЛЕ СПЕЦИАЛЬНОСТЬ (только для мастера) -->
+            <div class="input-wrapper" id="addSpecialtyWrapper" style="display: none;">
+                <label for="specialty">Специальность</label>
+                <input type="text" name="specialty" id="addSpecialty" placeholder="Например: парикмахер, маникюр, визаж">
+            </div>
+            <button class="add-ysl-btn" type="submit">Добавить</button>
+        </form>
+    </div>
+</dialog>
+<dialog id="editDialog">
+    <div class="close-right">
+    <button class="login-cls" onclick="closeEditDialog()">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.01502 10.7131L15.9288 17.6269C16.1593 17.8495 16.468 17.9727 16.7885 17.9699C17.1089 17.9671 17.4154 17.8386 17.642 17.612C17.8686 17.3854 17.9972 17.0789 18 16.7584C18.0027 16.438 17.8796 16.1293 17.6569 15.8988L10.7432 8.98498L17.6569 2.07121C17.8796 1.84071 18.0027 1.53199 18 1.21154C17.9972 0.891095 17.8686 0.584562 17.642 0.357963C17.4154 0.131365 17.1089 0.0028308 16.7885 4.62009e-05C16.468 -0.0027384 16.1593 0.120449 15.9288 0.343075L9.01502 7.25684L2.10125 0.343075C1.86971 0.125952 1.56278 0.00742745 1.24541 0.012581C0.928031 0.0177346 0.625112 0.146162 0.400744 0.370689C0.176376 0.595215 0.0481627 0.898225 0.0432336 1.2156C0.0383046 1.53298 0.157046 1.83983 0.374333 2.07121L7.28688 8.98498L0.373111 15.8988C0.256382 16.0115 0.163276 16.1464 0.0992235 16.2955C0.0351712 16.4446 0.0014563 16.6049 4.61452e-05 16.7672C-0.00136401 16.9295 0.0295585 17.0904 0.0910099 17.2406C0.152461 17.3908 0.243211 17.5273 0.357963 17.642C0.472715 17.7568 0.609172 17.8475 0.759371 17.909C0.90957 17.9704 1.0705 18.0014 1.23278 18C1.39506 17.9985 1.55543 17.9648 1.70454 17.9008C1.85365 17.8367 1.98851 17.7436 2.10125 17.6269L9.01502 10.7131Z" fill="white"/>
+        </svg>
+    </button>
+    </div>
+    <div class="add-yslugi-form">
+        <h2 class="add-ysl-head">Редактировать пользователя</h2>
+        <form action="/admin/users/edit" class="profile-fields" method="post" id="editForm">
+            <input type="hidden" name="id" id="editUserId">
+            <div class="input-wrapper">
+                <label for="editLogin">Логин</label>
+                <input type="text" name="login" id="editLogin" placeholder="Введите email">
+            </div>
+            <div class="input-wrapper">
+                <label for="editPassword">Пароль (оставьте пустым, если не хотите менять)</label>
+                <input type="password" name="password" id="editPassword" placeholder="Новый пароль">
+            </div>
+            <div class="input-wrapper">
+                <label for="editRole">Роль</label>
+                <select name="role" id="editRoleSelect">
+                    <option value="client">Клиент</option>
+                    <option value="master">Мастер</option>
+                    <option value="admin">Админ</option>
+                </select>
+            </div>
+            <!-- ПОЛЕ СПЕЦИАЛЬНОСТЬ (только для мастера) -->
+            <div class="input-wrapper" id="editSpecialtyWrapper" style="display: none;">
+                <label for="editSpecialty">Специальность</label>
+                <input type="text" name="specialty" id="editSpecialty" placeholder="Например: парикмахер, маникюр, визаж">
+            </div>
+            <button class="add-ysl-btn" type="submit">Обновить</button>
+        </form>
+    </div>
+</dialog>
+
+<script>
+    const dialog = document.getElementById('dialog');
+    const editDialog = document.getElementById('editDialog');
+    
+    // Элементы для добавления
+    const addRoleSelect = document.getElementById('addRoleSelect');
+    const addSpecialtyWrapper = document.getElementById('addSpecialtyWrapper');
+    
+    // Элементы для редактирования
+    const editRoleSelect = document.getElementById('editRoleSelect');
+    const editSpecialtyWrapper = document.getElementById('editSpecialtyWrapper');
+    const editSpecialtyInput = document.getElementById('editSpecialty');
+    
+    // Функция показа/скрытия поля специальности в диалоге добавления
+    function toggleAddSpecialty() {
+        if (addRoleSelect.value === 'master') {
+            addSpecialtyWrapper.style.display = 'block';
+        } else {
+            addSpecialtyWrapper.style.display = 'none';
+        }
+    }
+    
+    // Функция показа/скрытия поля специальности в диалоге редактирования
+    function toggleEditSpecialty() {
+        if (editRoleSelect.value === 'master') {
+            editSpecialtyWrapper.style.display = 'block';
+        } else {
+            editSpecialtyWrapper.style.display = 'none';
+        }
+    }
+    
+    // Открыть диалог добавления
+    function openDialog() {
+        // Сбросить видимость поля специальности при открытии
+        toggleAddSpecialty();
+        dialog.showModal();
+        document.body.classList.add('no-scroll');
+    }
+    
+    function closeDialog() {
+        dialog.close();
+        document.body.classList.remove('no-scroll');
+    }
+    
+    // Открыть диалог редактирования (передаём specialty)
+    function openEditDialog(userId, login, role, specialty = '') {
+        document.getElementById('editUserId').value = userId;
+        document.getElementById('editLogin').value = login;
+        document.getElementById('editRoleSelect').value = role;
+        document.getElementById('editPassword').value = '';
+        // Устанавливаем специальность
+        editSpecialtyInput.value = specialty || '';
+        
+        // Показываем/скрываем поле специальности в зависимости от роли
+        toggleEditSpecialty();
+        
+        editDialog.showModal();
+        document.body.classList.add('no-scroll');
+    }
+    
+    function closeEditDialog() {
+        editDialog.close();
+        document.body.classList.remove('no-scroll');
+    }
+    
+    // Навешиваем события при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        if (addRoleSelect) {
+            addRoleSelect.addEventListener('change', toggleAddSpecialty);
+        }
+        if (editRoleSelect) {
+            editRoleSelect.addEventListener('change', toggleEditSpecialty);
+        }
+    });
+</script>
+<body>
+    <div class="container">
+    <main>
+        <section>
+            <div class="user-add flex">
+                <h2>Список пользователей</h2>
+                <button onclick="openDialog()">
+                    <img src="/img/plus.svg">
+                    Добавить пользователя
+                </button>
+            </div>
+            <div class="table-wrap">
+            <table class="user-table">
+                <thead>
+                <tr>
+                    <th>Логин</th>
+                    <th>Роль</th>
+                    <th>Специальность</th>
+                    <th colspan="3">Дата регистрации</th>
+                </tr>
+                </thead>
+                <tbody>
+                <% users.forEach(user => { %>
+                    <% if (user.id != currentUserId) { %>  <!-- Добавьте эту проверку -->
+                    <tr>
+                        <td><%= user.email %></td>
+                        <td>
+                        <%= 
+                            user.role === 'client' ? 'Клиент' : 
+                            user.role === 'admin' ? 'Админ' : 
+                            user.role === 'master' ? 'Мастер' : 
+                            user.role 
+                        %>
+                        </td>
+                        <td>
+                            <%= user.role === 'master' ? (user.specialty || '—') : '—' %>
+                        </td>
+                        <td><%= new Date(user.registration_date).toLocaleDateString() %></td>
+                        <td>
+                            <button type="button" class="user-ed" 
+                                    onclick='openEditDialog("<%= user.id %>", "<%= user.email %>", "<%= user.role %>", "<%= user.specialty %>")'>
+                                <img src="/img/edit.png" alt="">
+                            </button>
+                        </td>
+                        <td>
+                            <form action="/admin/users/delete/<%= user.id %>" method="post">
+                                <button type="submit" class="user-rem">
+                                    <img src="/img/del.png" alt="">
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% } %>
+                <% }); %>
+            </tbody>
+            </table>
+            </div>
+        </section>
+    </main>
+    </div>
+</body>
+<footer></footer>
+</html>

@@ -1,0 +1,43 @@
+.user-add {
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.user-add button{
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: #58B05E;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.yslugi-inf {
+    width: 400px;
+}
+
+dialog::backdrop {
+    background-color: rgb(0, 0, 0, 60%);
+    opacity: 0.5; 
+}
+
+dialog {
+    color: #FFFFFF;
+    width: 716px;
+    margin: auto;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    border: none;
+    background: none;
+}
+
+.close-right {
+    text-align: end;
+}
+
+.master-spisok {
+    margin-bottom: 20px;
+}

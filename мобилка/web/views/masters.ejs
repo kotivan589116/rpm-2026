@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<body>
+    <main>
+        <div class="container">
+                <form action="/masters/search" class="flex search-form" method="post">
+                        <button class="search-btn" type="submit"><img src="/img/search.png" alt=""></button>
+                        <input type="text" name="searchQuery" placeholder="Найти мастера" class="ysl-search">
+                    </form>
+            <ul class="flex list-reset barber-cards">
+                <% masters.forEach(master => { %>
+                <li class="barber-card">
+                    <div class="barber-sign">
+                        <img src="<%= master.ava %>" alt="<%= master.type %>" class="barber-img">
+                        <form action="/masters/add" method="post">
+                            <input type="text" name="master_id" value="<%= master.id %>" hidden>
+                            <button type="submit" class="barber-btn">Записаться</button>
+                        </form>
+                    </div>
+                    <div class="barber-name"><%= master.name %></div>
+                    <div class="barber-class"><%= master.type %></div>
+                </li>
+                <% }); %>
+            </ul>
+            </div>
+    </main>
+</body>
+<%- include('partials/footer') %>

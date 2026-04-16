@@ -1,0 +1,549 @@
+﻿<Page x:Class="barbar.Views.Analytics"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:barbar.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="1080" d:DesignWidth="1920"
+      Title="Analytics"
+      Background="Transparent">
+
+    <Page.Resources>
+        <Style x:Key="BorderProfile" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PrimaryGreyBackgroundBrush}"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="22 15"/>
+            <Setter Property="Height" Value="64"/>
+            <Setter Property="Width" Value="1200"/>
+            <Setter Property="BorderBrush" Value="#333333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="TextBlockProfile" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="TextBlockProfile2" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="SumTextBlock" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#58B05E"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="15,0,0,0"/>
+        </Style>
+        <Style x:Key="DateRangeTextBlock" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+        </Style>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock Text="{TemplateBinding Content}"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Cursor="Hand">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Opacity" Value="1"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Opacity" Value="0.7"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="127"/>
+            <RowDefinition Height="51"/>
+            <RowDefinition Height="450"/>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="147"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="147"/>
+            <ColumnDefinition Width="0.65*"/>
+            <ColumnDefinition Width="50"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая часть - За неделю -->
+        <StackPanel VerticalAlignment="Bottom"
+                    Grid.Column="1"
+                    Margin="0 0 0 10"
+                    Orientation="Horizontal">
+            <TextBlock Text="Выберите понедельник:"
+                       FontSize="20"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+
+            <Border BorderBrush="#58B05E"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Margin="20 0 0 0"
+                    Background="#2D2D2D">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="WeekPrevButton"
+                            Grid.Column="0"
+                            Content="&lt;"
+                            Style="{StaticResource NavButton}"
+                            Width="30"
+                            Height="30"
+                            FontSize="18"
+                            Click="WeekPrevButton_Click"/>
+                    <TextBlock x:Name="WeekStartDateTextBlock" 
+                               Grid.Column="1"
+                               Text="08.04.2025"
+                               FontSize="16"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Cursor="Hand"
+                               Width="auto"
+                               MouseLeftButtonDown="WeekStartDateTextBlock_MouseLeftButtonDown"/>
+                    <Button x:Name="WeekNextButton"
+                            Grid.Column="2"
+                            Content="&gt;"
+                            Style="{StaticResource NavButton}"
+                            Width="30"
+                            Height="30"
+                            FontSize="18"
+                            Click="WeekNextButton_Click"
+                            HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <StackPanel VerticalAlignment="Top"
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    Orientation="Horizontal">
+            <TextBlock Text="За неделю:"
+                       FontSize="24"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+            <TextBox x:Name="WeekDateTextBox" 
+                     Width="180"
+                     Background="Transparent"
+                     Foreground="#58B05E"
+                     FontSize="16"
+                     IsReadOnly="True"
+                     FontWeight="Bold"
+                     Margin="10 0 0 0"
+                     VerticalAlignment="Center"/>
+            <TextBlock x:Name="WeekSumTextBlock" 
+                       Style="{StaticResource SumTextBlock}"
+                       Text="0 ₽"/>
+        </StackPanel>
+
+        <!-- Правая часть - За месяц -->
+        <StackPanel VerticalAlignment="Bottom"
+                    Grid.Column="3"
+                    Margin="0 0 0 10"
+                    Orientation="Horizontal">
+            <TextBlock Text="Выберите месяц:"
+                       FontSize="20"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+
+            <Border BorderBrush="#58B05E"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Margin="20 0 0 0"
+                    Background="#2D2D2D">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="MonthPrevButton"
+                            Grid.Column="1"
+                            Content="&lt;"
+                            Style="{StaticResource NavButton}"
+                            Width="30"
+                            Height="30"
+                            FontSize="18"
+                            Click="MonthPrevButton_Click"
+                            Margin="5,0,0,0"/>
+                    <TextBlock x:Name="MonthStartDateTextBlock" 
+                               Grid.Column="0"
+                               Text="Апрель 2025"
+                               FontSize="16"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="MonthStartDateTextBlock_MouseLeftButtonDown"/>
+                    <Button x:Name="MonthNextButton"
+                            Grid.Column="2"
+                            Content="&gt;"
+                            Style="{StaticResource NavButton}"
+                            Width="30"
+                            Height="30"
+                            FontSize="18"
+                            Click="MonthNextButton_Click"
+                            Margin="2,0,5,0"/>
+                    
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <StackPanel VerticalAlignment="Top"
+                    Grid.Column="3"
+                    Grid.Row="1"
+                    Orientation="Horizontal">
+            <TextBlock Text="За месяц:"
+                       FontSize="24"
+                       Foreground="White"
+                       VerticalAlignment="Center"/>
+            <TextBox x:Name="MonthDateTextBox" 
+                     Width="180"
+                     Background="Transparent"
+                     Foreground="#58B05E"
+                     FontSize="16"
+                     IsReadOnly="True"
+                     FontWeight="Bold"
+                     Margin="10 0 0 0"
+                     VerticalAlignment="Center"/>
+            <TextBlock x:Name="MonthSumTextBlock" 
+                       Style="{StaticResource SumTextBlock}"
+                       Text="0 ₽"/>
+        </StackPanel>
+
+        <!-- Шкала для недельного графика -->
+        <Grid Grid.Row="2"
+              Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="15"
+                       Grid.RowSpan="2"
+                       Text="0"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="10"
+                       Grid.RowSpan="2"
+                       Text="50 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="5"
+                       Grid.RowSpan="2"
+                       Text="100 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="0"
+                       Grid.RowSpan="2"
+                       Text="150 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+        </Grid>
+
+        <!-- Недельный график (столбцы) -->
+        <Grid x:Name="WeeklyChartGrid" Grid.Row="2" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Границы -->
+            <Border BorderBrush="#58B05E" BorderThickness="4 0 0 4" Grid.Row="1" Grid.RowSpan="15" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 1 0 1" Grid.Row="1" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="2" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="3" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="4" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="5" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="6" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="7" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="8" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="9" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="10" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="11" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="12" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="13" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="14" Grid.ColumnSpan="7" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="15" Grid.ColumnSpan="7" Grid.Column="0"/>
+
+            <!-- Столбцы для дней недели (Пн, Вт, Ср, Чт, Пт, Сб, Вс) -->
+            <Rectangle x:Name="MonBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="0" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="TueBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="WedBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="2" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="ThuBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="3" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="FriBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="4" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="SatBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="5" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="SunBar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="6" Grid.RowSpan="16" Fill="#58B05E"/>
+        </Grid>
+
+        <!-- Подписи дней недели -->
+        <Grid Grid.Column="1" Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Пн" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="0" HorizontalAlignment="Center"/>
+            <TextBlock Text="Вт" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="1" HorizontalAlignment="Center"/>
+            <TextBlock Text="Ср" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="2" HorizontalAlignment="Center"/>
+            <TextBlock Text="Чт" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="3" HorizontalAlignment="Center"/>
+            <TextBlock Text="Пт" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="4" HorizontalAlignment="Center"/>
+            <TextBlock Text="Сб" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="5" HorizontalAlignment="Center"/>
+            <TextBlock Text="Вс" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="6" HorizontalAlignment="Center"/>
+        </Grid>
+
+        <!-- Шкала для месячного графика -->
+        <Grid Grid.Row="2" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="15"
+                       Grid.RowSpan="2"
+                       Text="0"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="10"
+                       Grid.RowSpan="2"
+                       Text="50 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="5"
+                       Grid.RowSpan="2"
+                       Text="100 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+            <TextBlock Grid.Row="0"
+                       Grid.RowSpan="2"
+                       Text="150 000"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0 0 10 0"/>
+        </Grid>
+
+        <!-- Месячный график (столбцы по неделям) -->
+        <Grid x:Name="MonthlyChartGrid" Grid.Row="2" Grid.Column="3">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Границы -->
+            <Border BorderBrush="#58B05E" BorderThickness="4 0 0 4" Grid.Row="1" Grid.RowSpan="15" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 1 0 1" Grid.Row="1" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="2" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="3" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="4" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="5" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="6" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="7" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="8" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="9" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="10" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="11" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="12" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="13" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="14" Grid.ColumnSpan="4" Grid.Column="0"/>
+            <Border BorderBrush="#58B05E" BorderThickness="0 0 0 1" Grid.Row="15" Grid.ColumnSpan="4" Grid.Column="0"/>
+
+            <!-- Столбцы для недель месяца -->
+            <Rectangle x:Name="Week1Bar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="0" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="Week2Bar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="Week3Bar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="2" Grid.RowSpan="16" Fill="#58B05E"/>
+            <Rectangle x:Name="Week4Bar" Width="32" Height="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="3" Grid.RowSpan="16" Fill="#58B05E"/>
+        </Grid>
+
+        <!-- Подписи недель -->
+        <Grid Grid.Column="3" Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="1 нед" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="0" HorizontalAlignment="Center"/>
+            <TextBlock Text="2 нед" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="1" HorizontalAlignment="Center"/>
+            <TextBlock Text="3 нед" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="2" HorizontalAlignment="Center"/>
+            <TextBlock Text="4 нед" FontSize="20" FontWeight="Bold" Foreground="White" Grid.Column="3" HorizontalAlignment="Center"/>
+        </Grid>
+
+        <!-- Статус подключения к БД -->
+        <TextBlock x:Name="StatusTextBlock" 
+                   Grid.Row="4" Grid.Column="1"
+                   Margin="10 0 0 10"
+                   VerticalAlignment="Bottom"
+                   FontSize="14"
+                   Foreground="Gray"/>
+
+        <!-- Popup для выбора даты (неделя) -->
+        <Popup x:Name="WeekDatePickerPopup" 
+               PlacementTarget="{Binding ElementName=WeekStartDateTextBlock}"
+               Placement="Bottom"
+               StaysOpen="False"
+               AllowsTransparency="True">
+            <Border Background="#FF2A2A2A" 
+                    BorderBrush="#FF58B05E" 
+                    BorderThickness="2" 
+                    CornerRadius="10"
+                    Padding="10">
+                <Calendar x:Name="WeekCalendar" 
+                          Background="Transparent"
+                          Foreground="White"
+                          BorderBrush="#FF58B05E"
+                          SelectedDatesChanged="WeekCalendar_SelectedDatesChanged"/>
+            </Border>
+        </Popup>
+
+        <!-- Popup для выбора даты (месяц) -->
+        <Popup x:Name="MonthDatePickerPopup" 
+               PlacementTarget="{Binding ElementName=MonthStartDateTextBlock}"
+               Placement="Bottom"
+               StaysOpen="False"
+               AllowsTransparency="True">
+            <Border Background="#FF2A2A2A" 
+                    BorderBrush="#FF58B05E" 
+                    BorderThickness="2" 
+                    CornerRadius="10"
+                    Padding="10">
+                <Calendar x:Name="MonthCalendar" 
+                          Background="Transparent"
+                          Foreground="White"
+                          BorderBrush="#FF58B05E"
+                          DisplayDateStart="2020-01-01"
+                          DisplayDateEnd="2030-12-31"
+                          SelectedDatesChanged="MonthCalendar_SelectedDatesChanged"/>
+            </Border>
+        </Popup>
+    </Grid>
+</Page>

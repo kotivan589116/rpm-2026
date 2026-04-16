@@ -1,0 +1,151 @@
+<%- include('partials/h-header') %>
+<body>
+    <main>
+        <div class="container">
+        <section class="flex">
+            <div class="left-column">
+                <div class="hero-card" style="background-image: url(img/bg1.png);">
+                    <img src="img/adv.png" alt="" class="hero-img">
+                    <h3 class="hero-title">Классическа</h3>
+                    <p>Традиционный подход и безупречное исполнение — ваш образ в надёжных руках</p>
+                </div>
+                <div class="hero-card" style="background-image: url(img/bg2.png);">
+                    <img src="img/adv.png" alt="" class="hero-img">
+                    <h3 class="hero-title">Опсная бритва</h3>
+                    <p>Роскошное бритьё с использованием опасной бритвы — истинное удовольствие для ценителей</p>
+                </div>
+            </div>
+            <div class="central-column">
+                <div class="hero-main">
+                    <img src="img/hero.png" alt="">
+                </div>
+            </div>
+            <div class="right-column">
+                <div class="hero-card" style="background-image: url(img/bg3.png); background-position: right;">
+                    <img src="img/adv.png" alt="" class="hero-img">
+                    <h3 class="hero-title">Мужские укладки</h3>
+                    <p>Создаём стильные укладки, которые подчеркнут вашу индивидуальность</p>
+                </div>
+                <div class="hero-card" style="background-image: url(img/bg4.png); background-position: right;">
+                    <img src="img/adv.png" alt="" class="hero-img">
+                    <h3 class="hero-title">Уход за бородой</h3>
+                    <p>Комплексный уход и моделирование бороды — от коррекции до полного преображения</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="about flex">
+                <div class="about-inf">
+                    <h2 class="about-title">О нас</h2>
+                    <p class="about-text">Мы — команда профессиональных барберов с многолетним опытом. Создаём стильные мужские образы, сочетая классические техники с современными трендами. В нашем салоне вы найдёте атмосферу настоящего джентльменского клуба и безупречный сервис.</p>
+                    </div>
+                    <form action="/user/appointment/add" method="post" class="flex">
+                        <button type="submit" class="about-btn">
+                            <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.14089 7.36068L4.37089 0.34768C4.31572 0.265686 4.24489 0.195404 4.16247 0.140874C4.08004 0.0863439 3.98766 0.0486415 3.89061 0.0299335C3.79357 0.0112256 3.69379 0.0118811 3.597 0.0318623C3.50022 0.0518436 3.40833 0.0907563 3.32664 0.146364C3.24494 0.201972 3.17503 0.273179 3.12094 0.355891C3.06685 0.438603 3.02964 0.53119 3.01145 0.628329C2.99326 0.725469 2.99445 0.825246 3.01495 0.921925C3.03545 1.0186 3.07485 1.11028 3.13089 1.19168L8.26089 8.73668L5.86589 12.4797C4.98554 12.0154 3.96374 11.896 3.00008 12.1448C2.03641 12.3936 1.20011 12.9927 0.654542 13.8252C0.108969 14.6576 -0.106686 15.6635 0.0497011 16.6464C0.206088 17.6293 0.723285 18.5186 1.50026 19.1405C2.27724 19.7625 3.25818 20.0725 4.25148 20.0099C5.24477 19.9473 6.17906 19.5167 6.87185 18.8022C7.56464 18.0876 7.96616 17.1404 7.99797 16.1457C8.02978 15.1509 7.68961 14.18 7.04389 13.4227L9.17889 10.0857L11.2439 13.1217C10.5231 13.8085 10.0844 14.7395 10.0136 15.7327C9.94268 16.7258 10.2447 17.7096 10.8607 18.4919C11.4766 19.2741 12.3621 19.7986 13.3441 19.9627C14.3262 20.1268 15.3341 19.9187 16.1709 19.3792C17.0077 18.8397 17.6132 18.0075 17.8691 17.0453C18.1249 16.0831 18.0128 15.0601 17.5545 14.1762C17.0962 13.2923 16.3247 12.6111 15.3909 12.2657C14.4571 11.9204 13.428 11.9357 12.5049 12.3087L10.0579 8.71168L10.0599 8.70968L9.14089 7.36068ZM1.50089 16.0187C1.50089 15.3556 1.76428 14.7198 2.23312 14.2509C2.70197 13.7821 3.33785 13.5187 4.00089 13.5187C4.66393 13.5187 5.29982 13.7821 5.76866 14.2509C6.2375 14.7198 6.50089 15.3556 6.50089 16.0187C6.50089 16.6817 6.2375 17.3176 5.76866 17.7864C5.29982 18.2553 4.66393 18.5187 4.00089 18.5187C3.33785 18.5187 2.70197 18.2553 2.23312 17.7864C1.76428 17.3176 1.50089 16.6817 1.50089 16.0187ZM11.5009 16.0187C11.5009 15.3556 11.7643 14.7198 12.2331 14.2509C12.702 13.7821 13.3379 13.5187 14.0009 13.5187C14.6639 13.5187 15.2998 13.7821 15.7687 14.2509C16.2375 14.7198 16.5009 15.3556 16.5009 16.0187C16.5009 16.6817 16.2375 17.3176 15.7687 17.7864C15.2998 18.2553 14.6639 18.5187 14.0009 18.5187C13.3379 18.5187 12.702 18.2553 12.2331 17.7864C11.7643 17.3176 11.5009 16.6817 11.5009 16.0187ZM10.9389 7.33468L14.8819 1.17268C14.9385 1.08978 14.9778 0.996367 14.9976 0.897982C15.0174 0.799597 15.0173 0.698239 14.9972 0.599911C14.9771 0.501583 14.9375 0.408286 14.8807 0.325546C14.8239 0.242807 14.7511 0.172307 14.6665 0.118224C14.582 0.0641406 14.4874 0.0275741 14.3885 0.0106902C14.2896 -0.0061938 14.1883 -0.00305178 14.0906 0.0199302C13.9929 0.0429122 13.9008 0.0852667 13.8198 0.144485C13.7388 0.203703 13.6705 0.278579 13.6189 0.36468L10.0209 5.98668L10.9389 7.33468Z" fill="white"/>
+                            </svg>    
+                            Записаться
+                        </button>
+                    </form>
+                </div>
+                <div class="flex about-adv">
+                <div class="adv-card flex" style="background-image: url(img/bg5.png); background-position: right;">
+                    <span class="adv-text">Лет на мировом рынке:</span>
+                    <span class="adv-num">20</span>
+                </div>
+                <div class="adv-card flex" style="background-image: url(img/bg6.png); background-position: right;">
+                    <span class="adv-text">Стран присутствия:</span>
+                    <span class="adv-num">10</span>
+                </div>
+                <div class="adv-card flex" style="background-image: url(img/bg7.png); background-position: right;">
+                    <span class="adv-text">Салонов во всем мире:</span>
+                    <span class="adv-num">15</span>
+                </div>
+            </div>
+            <img src="/img/bg2.jpg" alt="Барбершоп" class="about-img">
+        </section>
+        <section>
+            <div class="flex yslugi">
+            <h2 class="yslugi-title">Наши эксклюзивные услуги для клиентов</h2>
+            <a class="show-btn" href="/yslugi">Смотреть все услуги</a>
+            </div>
+            <ul class="flex list-reset ysl-cards">
+                <% services.slice(0, 3).forEach(service => { %>
+                    <li class="ysl-card">
+                        <img src="<%= service.image_url %>" alt="Услуга 1" class="ysl-img">
+                        <div class="ysl-inf">
+                        <div class="ysl-title"><%= service.name %></div>
+                        <p><%= service.description %></p>
+                        </div>
+                        <div class="flex ysl-obch">
+                            <div class="flex">
+                                <div class="ysl-price">
+                                    <div class="ysl-cena"><%= service.price %> ₽</div>
+                                    <div class="ysl-stoimost">Стоимость</div>
+                                </div>
+                                <div class="ysl-time">
+                                    <div class="ysl-clock"><%= service.duration %></div>
+                                    <div class="ysl-vrem">Сеанс по времени:</div>
+                                </div>
+                            </div>
+                            <div>
+                                <form action="/yslugi/add" method="post">
+                                    <input type="text" name="service_id" value="<%= service.id %>" hidden>
+                                    <button type="submit" class="ysl-btn">Записаться</button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>  
+                <% }); %>
+            </ul>
+        </section>
+        <section>
+            <div class="flex barber">
+            <h2 class="barber-title">Мастера</h2>
+            <a class="show-btn" href="/masters">Смотреть всех мастеров</a>
+            </div>
+            <ul class="flex list-reset barber-cards">
+                <% masters.slice(0, 4).forEach(master => { %>
+                    <li class="barber-card">
+                        <div class="barber-sign">
+                            <img src="<%= master.ava %>" alt="<%= master.type %>" class="barber-img">
+                            <form action="/masters/add" method="post">
+                                <input type="text" name="master_id" value="<%= master.id %>" hidden>
+                                <button type="submit" class="barber-btn">Записаться</button>
+                            </form>
+                        </div>
+                        <div class="barber-name"><%= master.name %></div>
+                        <div class="barber-class"><%= master.type %></div>
+                    </li>
+                <% }); %>
+            </ul>
+        </section>
+        <section>
+            <h2 class="ft-head">Контакты</h2>
+            <div class="flex">
+            <div class="footer-card">
+                <img src="/img/phone.png" alt="" class="ft-img">
+                <h3 class="ft-title">Номер телефона</h3>
+                <div>+7(312) 415-55-66</div>
+            </div>
+            <div class="footer-card">
+                <img src="/img/email.png" alt="" class="ft-img">
+                <h3 class="ft-title">Электронная почта</h3>
+                <div>salon@gmail.com</div>
+            </div>
+            <div class="footer-card">
+                <img src="/img/addres.png" alt="" class="ft-img">
+                <h3 class="ft-title">Адрес салона</h3>
+                <div>Ул.Малышева 67</div>
+            </div>
+            <div class="footer-card">
+                <img src="/img/clock.png" alt="" class="ft-img">
+                <h3 class="ft-title">Время работы</h3>
+                <div>С 10:00 до 22:00</div>
+            </div>
+            </div>
+        </section>
+    </div>
+    </main>
+</body>
+<%- include('partials/h-footer') %>

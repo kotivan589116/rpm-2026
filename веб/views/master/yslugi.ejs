@@ -1,0 +1,30 @@
+<%- include('../partials/lk-header') %>
+<body>
+    <main>
+        <div class="container">
+        <section>
+            <div class="wrap-yslugi">
+                <h2 class="yslugi-title">Перечень оказываемых услуг</h2>
+                <div class="yslugi-spisok">
+                    <% services.forEach(service => { %>
+                    <div class="flex ysluga-item">
+                          <span><%= service.name %></span>
+                          <form action="/master/yslugi/delete/<%= service.service_id %>" method="post">
+                          <button type="submit" class="delete-info">
+                              <img src="/img/close.svg" alt="Удалить">
+                          </button>
+                        </form>
+                    </div>
+                    <% }); %>
+                </div>
+                <a class="addYsl-btn" href="/master/yslugi/add">
+                    <img src="/img/plus.svg">
+                    <span>Добавить ещё услуги</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+<footer></footer>
+</html>

@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<body>
+    <main>
+        <div class="container">
+                <form action="/yslugi/search" class="flex search-form" method="post">
+                <button class="search-btn" type="submit"><img src="/img/search.png" alt=""></button>
+                <input type="text" name="searchQuery" placeholder="Найти услугу" class="ysl-search">
+            </form>
+            <div style="margin-bottom: 20px;">
+            <% categories.forEach(category => { %>
+                <form action="/yslugi/search" method="post" style="display: inline-block; margin-bottom: 10px;">
+                    <input type="hidden" value="<%= category.name  %>" name="searchQuery">
+                    <button class="ysl-filter"><%= category.name  %></button>
+                </form>
+            <% }); %>
+            </div>
+            <div>
+                <ul class="list-reset ysl-cards">
+                    <% services.forEach(service => { %>
+                        <li class="ysl-card">
+                            <img src="<%= service.image_url %>" alt="Услуга 1" class="ysl-img">
+                            <div class="ysl-inf">
+                            <div class="ysl-title"><%= service.name %></div>
+                            <p><%= service.description %></p>
+                            </div>
+                            <div class="flex ysl-obch">
+                                <div class="flex">
+                                    <div class="ysl-price" style="margin-right: 20px;">
+                                        <div class="ysl-cena"><%= service.price %> ₽</div>
+                                        <div class="ysl-stoimost">Стоимость</div>
+                                    </div>
+                                    <div class="ysl-time" style="margin-right: 0px;">
+                                        <div class="ysl-clock"><%= service.duration %></div>
+                                        <div class="ysl-vrem">Время</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <form action="/yslugi/add" method="post">
+                                        <input type="text" name="service_id" value="<%= service.id %>" hidden>
+                                        <button type="submit" class="ysl-btn">Записаться</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </li>  
+                    <% }); %>
+                </ul>
+        </div>
+    </main>
+</body>
+<%- include('partials/footer') %>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : "BARBERSHOP" %></title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <main>
+        <div class="container">
+        <section class="center">
+            <div class="auth-form">
+            <h1 class="auth-title">Зарегистрироваться</h1>
+            <h2 class="auth-desc">Заполните форму вашими данными</h2>
+            <form action="/register" method="post" id="registerForm" class="profile-fields auth">
+                <div class="input-wrapper">
+                <label for="">Почта</label>
+                <input type="text" placeholder="Введите электронную почту" name="login">
+                </div>
+                <div class="input-wrapper">
+                <label for="">Пароль</label>
+                <input type="password" placeholder="Придумайте пароль" id="regPassword1" name="password">
+                 </div>
+                 <div class="input-wrapper">
+                <label for="">Пароль</label>
+                <input type="password" placeholder="Повторите пароль" id="regPassword2">
+            </div>
+                <button class="form-btn" type="submit">Зарегистрироватья</button>
+               
+                <!-- Всегда показываем div для ошибок, но скрываем его по умолчанию -->
+                <div class="error-message" id="registerError" style="color: rgb(255, 157, 157); margin-top: 10px; font-size: 15px; text-align: center; display: none;"></div>
+               
+                <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message" style="color: rgb(255, 157, 157); margin-top: 10px; font-size: 15px; text-align: center;">
+                  <%= error %>
+                </div>
+                <% } %>
+               
+                <div class="auth-foot">
+                <span>Уже есть аккаунт?</span>
+                <a href="/login" class="login-link">Войти</a>
+                </div>
+            </form>
+            </div>
+        </section>
+        </div>
+    </main>
+</body>
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        const password = document.getElementById('regPassword1').value;
+        const password2 = document.getElementById('regPassword2').value;
+        const errorDiv = document.getElementById('registerError');
+        
+        // Очищаем предыдущую ошибку и показываем div
+        errorDiv.style.display = 'none';
+        errorDiv.innerHTML = '';
+        
+        // Проверка паролей
+        if (password !== password2) {
+            e.preventDefault(); // Отменяем отправку формы
+            errorDiv.innerHTML = 'Пароли не совпадают';
+            errorDiv.style.display = 'block'; // Показываем ошибку
+            return false;
+        }
+        
+        if (password.length < 6) {
+            e.preventDefault(); // Отменяем отправку формы
+            errorDiv.innerHTML = 'Пароль должен содержать минимум 6 символов';
+            errorDiv.style.display = 'block'; // Показываем ошибку
+            return false;
+        }
+        
+        // Если проверки пройдены - форма отправится автоматически
+        return true;
+    });
+</script>
+</html>

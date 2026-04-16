@@ -1,0 +1,201 @@
+﻿<Window x:Class="barbar.Views.AddAppointment"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:barbar.Views"
+        mc:Ignorable="d"
+        Title="AddRecord"         
+        Height="500" Width="1460"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        FontFamily="Manrope"
+        Foreground="White"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Grid Margin="0 50 0 0" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        <Border Style="{StaticResource PopUpBorder}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Заголовок -->
+                <TextBlock Text="Добавление записи" 
+                           Grid.Row="0"
+                           Grid.ColumnSpan="3"
+                           Style="{StaticResource PopUpHeading}"/>
+
+                <!-- Левая колонка -->
+                <Border Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Телефон" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="PhoneTextBox"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Клиент" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="ClientTextBox" IsReadOnly="True"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3"
+                        Grid.Column="0"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Дата записи" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="RegistrationDateTextBox"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Центральная колонка-->
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Услуга" 
+                                   Style="{StaticResource Inscription}"/>
+                        <ComboBox x:Name="ServiceComboBox" 
+                                  SelectionChanged="ServiceComboBox_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayName}" 
+                                               FontSize="18"
+                                               Foreground="White"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Стоимость" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="CoastTextBox" IsReadOnly="True"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Продолжительность (мин)" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="DurationTextBox" IsReadOnly="True"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Промокод" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="PromocodeTextBox"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Правая колонка-->
+                <Border Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Мастер" 
+                                   Style="{StaticResource Inscription}"/>
+                        <ComboBox x:Name="MasterComboBox" 
+                                  SelectionChanged="MasterComboBox_SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DisplayName}" 
+                                               FontSize="18"
+                                               Foreground="White"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Статус" 
+                                   Style="{StaticResource Inscription}"/>
+                        <ComboBox x:Name="StatusComboBox" SelectedIndex="0">
+                            <ComboBoxItem Content="Не оплачено"/>
+                            <ComboBoxItem Content="Оплачено"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3"
+                        Grid.Column="2"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Время" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="TimeTextBox" Text="12:00"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource PopUpStringBorder}">
+                    <StackPanel>
+                        <TextBlock Text="К оплате" 
+                                   Style="{StaticResource Inscription}"/>
+                        <TextBox x:Name="ForPaymentTextBox" IsReadOnly="True"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Кнопки действий -->
+                <StackPanel Grid.Row="5"
+                            Grid.ColumnSpan="3"
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center"
+                            Margin="0 10 0 20">
+                    <Button Content="Сохранить" 
+                            Width="100" Height="35"
+                            Margin="0 0 10 0"
+                            FontSize="15"
+                            Click="SaveButton_Click"
+                            Style="{StaticResource AddButton}"/>
+                    <Button Content="Отмена" 
+                            Width="100" Height="35"
+                            FontSize="15"
+                            Click="CancelButton_Click"
+                            Style="{StaticResource DeleteButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Парящая кнопка закрытия -->
+        <Button Style="{StaticResource CloseWindowButton}"
+                Click="CloseButton_Click"/>
+    </Grid>
+</Window>

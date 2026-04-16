@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+button{
+    font-family: "Manrope", sans-serif;
+    cursor: pointer;
+}
+button:disabled{
+   opacity: 0.5;
+}
+textarea{
+    font-family: "Manrope", sans-serif;
+}
+.flex {
+    display: flex;
+}
+.list-reset {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+body {
+    font-family: "Manrope", sans-serif;
+    background-image: url(/img/admin-bg.png);
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-color: #1A1C1F;
+    color: #FFFFFF;
+    font-size: 18px;
+    padding: 60px 0;
+}
+section {
+    margin-bottom: 120px;
+}
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.list-reset {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+/* uslugi*/
+.wrap-yslugi {
+    background: #313131;
+    border-radius: 20px;
+    padding: 40px;
+}
+.delete-info{
+    background: #FF6262;
+    border: none;
+    border-radius: 100%;
+    padding: 10px 10px 7px 10px;
+}
+
+.menu {
+    justify-content: space-between;
+    margin-bottom: 44px;
+}
+.menu-item{
+    padding: 14px 20px;
+    background: #313131;
+    border-radius: 14px;
+    font-weight: 500;
+}
+.menu-item:hover{
+    background: #58B05E;
+    transition: all 0.3s linear;
+}
+.menu .flex .menu-item:not(:last-child){
+    margin-right: 10px;
+}
+.yslugi-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.ysluga-item {
+    background: #1A1E1F;
+    border-radius: 10px;
+    padding: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+.ysluga-item:not(:last-child) {
+    margin-bottom: 10px;
+}
+.ysluga-item:last-child {
+    margin-bottom: 40px;
+}
+.ysluga-item span{
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.addYsl-btn {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: #58B05E;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center; 
+}
+
+.addYsl-btn img{
+    margin-right: 10px;
+}
+
+/* ыыы */
+.s-yslugi {
+    background: #313131;
+    border-radius: 20px;
+}
+.search-form {
+    position: relative;
+}
+.search-btn {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    z-index: 999;
+    border: none;
+    background: none;
+}
+.ysl-search {
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    line-height: 1.4em;
+    border-radius: 20px;
+    color: #fff;
+    background: #313131;
+    padding: 20px 20px 20px 50px;
+    width: 100%;
+    align-items: center;
+    border: none;
+}
+.inf-yslugi {
+    padding: 20px;
+}
+.filter-ysl {
+    margin-bottom: 30px;
+}
+.yslugi-card {
+    justify-content: space-between;
+    background: #1A1E1F;
+    padding: 20px;
+    border-radius: 10px;
+}
+.yslugi-card:not(:last-child){
+    margin-bottom: 10px;
+}
+.yslugi-filter {
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    color: #FFFFFF;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #7D7D7D;
+}
+.yslugi-filter:not(:last-child) {
+    margin-right: 7px;
+}
+.yslugi-dop {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.yslugi-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.ysl-time {
+    margin-right: 10px;
+    align-items: center;
+}
+.ysl-time img{
+    width: auto;
+    height: 20px;
+    padding-right: 6px;
+}
+.ysl-time,
+.ysl-price {
+    border: 1px solid #7D7D7D;
+    border-radius: 4px;
+    padding: 6px;
+}
+.ysl-price {
+    margin-right: 30px;
+}
+.ysl-cena, .ysl-clock {
+    margin-bottom: 4px;
+}
+.ysl-btn {
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    height: auto;
+    color: #58B05E;
+    background: transparent;
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}

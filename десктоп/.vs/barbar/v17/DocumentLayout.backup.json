@@ -1,0 +1,420 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|c:\\users\\ivan\\downloads\\barbar\\barbar\\barbar4\\testproject1\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|solutionrelative:testproject1\\tests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|c:\\users\\ivan\\downloads\\barbar\\barbar\\barbar4\\testproject1\\testdatastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|solutionrelative:testproject1\\testdatastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|c:\\users\\ivan\\downloads\\barbar\\barbar\\barbar4\\testproject1\\mstestsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39603DFE-F677-4CA8-8A21-55A3996A753B}|TestProject1\\TestProject1.csproj|solutionrelative:testproject1\\mstestsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\data.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|c:\\users\\ivan\\downloads\\barbar\\barbar\\barbar4\\barbar\\views\\analytics.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\analytics.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\journal.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\journal.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\addappointmentwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\addappointmentwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\payment.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\payment.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\payment.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\payment.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\promocodes.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\promocodes.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\journal.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\journal.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\addservicewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\addservicewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\editservicewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\editservicewindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\addservicewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\addservicewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\addappointmentwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\addappointmentwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\addpromocodewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\addpromocodewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\editservicewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\editservicewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\promocodes.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\promocodes.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\users.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\users.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\users.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\users.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\editprofilewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\editprofilewindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\views\\adduserwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BBD2A8F0-2542-4BE3-B4EC-09A99BF14996}|barbar\\barbar.csproj|solutionrelative:barbar\\views\\adduserwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TestDataStore.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\TestDataStore.cs",
+              "RelativeDocumentMoniker": "TestProject1\\TestDataStore.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\TestDataStore.cs",
+              "RelativeToolTip": "TestProject1\\TestDataStore.cs",
+              "ViewState": "AgIAAHcBAAAAAAAAAADwv5YBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T02:20:53.483Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Tests.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\Tests.cs",
+              "RelativeDocumentMoniker": "TestProject1\\Tests.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\Tests.cs",
+              "RelativeToolTip": "TestProject1\\Tests.cs",
+              "ViewState": "AgIAAGYEAAAAAAAAAAAYwJMEAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T02:18:00.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MSTestSettings.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\MSTestSettings.cs",
+              "RelativeDocumentMoniker": "TestProject1\\MSTestSettings.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\TestProject1\\MSTestSettings.cs",
+              "RelativeToolTip": "TestProject1\\MSTestSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T02:17:50.19Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Analytics.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Analytics.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\Analytics.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Analytics.xaml",
+              "RelativeToolTip": "barbar\\Views\\Analytics.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T01:13:59.264Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AddAppointmentWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddAppointmentWindow.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddAppointmentWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddAppointmentWindow.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\AddAppointmentWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANMBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:57:12.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Journal.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Journal.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\Journal.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Journal.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\Journal.xaml.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwBsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:17:54.479Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Payment.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Payment.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\Payment.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Payment.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\Payment.xaml.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADgAAABrAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:17:37.868Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EditServiceWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditServiceWindow.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\EditServiceWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditServiceWindow.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\EditServiceWindow.xaml.cs",
+              "ViewState": "AgIAAPcBAAAAAAAAAADwvxYCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:37:05.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Data.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Data.cs",
+              "RelativeDocumentMoniker": "barbar\\Data.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Data.cs",
+              "RelativeToolTip": "barbar\\Data.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAADgv4kAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T23:52:14.086Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T01:04:01.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Payment.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Payment.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\Payment.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Payment.xaml",
+              "RelativeToolTip": "barbar\\Views\\Payment.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:56:04.73Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AddAppointmentWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddAppointmentWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddAppointmentWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddAppointmentWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\AddAppointmentWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:46:09.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Promocodes.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Promocodes.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\Promocodes.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Promocodes.xaml",
+              "RelativeToolTip": "barbar\\Views\\Promocodes.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:55:18.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AddServiceWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddServiceWindow.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddServiceWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddServiceWindow.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\AddServiceWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:41:21.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Journal.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Journal.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\Journal.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Journal.xaml",
+              "RelativeToolTip": "barbar\\Views\\Journal.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:53:16.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AddServiceWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddServiceWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddServiceWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddServiceWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\AddServiceWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:41:14.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AddPromocodeWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddPromocodeWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddPromocodeWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddPromocodeWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\AddPromocodeWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:39:40.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "EditServiceWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditServiceWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\EditServiceWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditServiceWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\EditServiceWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:41:26.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAswIEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:17:45.064Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Promocodes.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Promocodes.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\Promocodes.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Promocodes.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\Promocodes.xaml.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAADwv3wAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-16T00:17:27.787Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Users.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Users.xaml.cs",
+              "RelativeDocumentMoniker": "barbar\\Views\\Users.xaml.cs",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Users.xaml.cs",
+              "RelativeToolTip": "barbar\\Views\\Users.xaml.cs",
+              "ViewState": "AgIAANQAAAAAAAAAAADwv+cAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T19:43:58.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AddUserWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddUserWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\AddUserWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\AddUserWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\AddUserWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-15T23:49:13.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Users.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Users.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\Users.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\Users.xaml",
+              "RelativeToolTip": "barbar\\Views\\Users.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-15T23:48:56.202Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "EditProfileWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditProfileWindow.xaml",
+              "RelativeDocumentMoniker": "barbar\\Views\\EditProfileWindow.xaml",
+              "ToolTip": "C:\\Users\\Ivan\\Downloads\\barbar\\barbar\\barbar4\\barbar\\Views\\EditProfileWindow.xaml",
+              "RelativeToolTip": "barbar\\Views\\EditProfileWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-16T00:09:34.511Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+<%- include('partials/lk-header') %>
+    <script src="https://unpkg.com/imask"></script>
+
+    <body>
+        <main>
+            <div class="container">
+                <section>
+                    <h2 class="app-title">Мой профиль</h1>
+                            <% if(role === "admin") { %>
+                            <form action="/admin/profile/update" class="profile-fields" method="post" enctype="multipart/form-data">
+                            <% } else if(role === "master") { %>
+                                <form action="/master/profile/update" class="profile-fields" method="post" enctype="multipart/form-data">
+                            <% } else if(role === "client") { %>
+                                <form action="/user/profile/update" class="profile-fields" method="post" enctype="multipart/form-data">
+                            <% } %>
+                            <div class="profile-form">
+                                <div class="avatar-container">
+                                    <img src="<%= profile.ava || '/img/ava.png' %>" alt="" class="profile-img" id="avatarPreview">
+                                    <label for="avatarUpload" class="avatar-upload-btn">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                            <path d="M3 17.5V21H6.5L17.81 9.69L14.31 6.19L3 17.5ZM20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.63 8.62L20.71 7.04Z" fill="white"/>
+                                        </svg>
+                                    </label>
+                                    <input type="file" id="avatarUpload" name="avatar" accept="image/jpeg,image/png,image/jpg,image/webp" style="display: none;">
+                                </div>
+                                <div class="profile-input">
+                                    <div class="input-wrapper">
+                                        <label for="name">Имя</label>
+                                        <input type="text" id="name" name="name" value="<%= profile.name %>"
+                                            placeholder="Ваше имя">
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <label for="date">Дата рождения</label>
+                                        <% const date=new Date(profile.b_date); const
+                                            userTimezoneOffset=date.getTimezoneOffset() * 60000; const localDate=new
+                                            Date(date.getTime() - userTimezoneOffset); const
+                                            formattedDate=localDate.toISOString().split('T')[0]; %>
+                                            <input type="date" id="date" name="b_date" value="<%= formattedDate %>"
+                                                style="color-scheme: dark;">
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <label for="tel">Телефон</label>
+                                        <input type="tel" id="tel" name="phone" value="<%= profile.phone %>"
+                                            placeholder="Ваш телефон">
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <label for="email">Почта</label>
+                                        <input type="email" id="email" name="login" value="<%= profile.email %>"
+                                            placeholder="Ваше почта">
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <label for="new_password">Новый пароль</label>
+                                        <input type="password" id="new_password" name="password"
+                                            placeholder="Оставьте пустым что бы не менять" />
+                                        <div class="pass-check">
+                                            <button id="toggle_button" type="button" onclick="toggle()">
+                                                <svg width="18" height="12" viewBox="0 0 18 12" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M17.8071 5.3475C16.8149 3.813 15.5275 2.5095 14.0845 1.57763C12.4882 0.545625 10.7257 0 8.98794 0C7.39345 0 5.82558 0.455625 4.32784 1.35413C2.80048 2.27025 1.41674 3.60862 0.214871 5.33175C0.0791917 5.52649 0.00446747 5.75717 0.000194111 5.99448C-0.00407925 6.23178 0.0622912 6.465 0.190872 6.6645C1.18124 8.21438 2.45586 9.51975 3.87635 10.4389C5.47571 11.475 7.19695 12 8.98794 12C10.7395 12 12.5058 11.4589 14.0954 10.4355C15.5376 9.50663 16.8224 8.19825 17.8109 6.651C17.935 6.45614 18.0007 6.22975 18 5.9987C17.9993 5.76765 17.9324 5.54164 17.8071 5.3475ZM9.00068 9.6C8.28868 9.6 7.59266 9.38886 7.00065 8.99329C6.40863 8.59772 5.94722 8.03547 5.67474 7.37766C5.40227 6.71985 5.33098 5.99601 5.46988 5.29768C5.60879 4.59934 5.95165 3.95789 6.45512 3.45442C6.95858 2.95095 7.60004 2.60808 8.29836 2.46917C8.99669 2.33027 9.72053 2.40156 10.3783 2.67403C11.0361 2.94651 11.5984 3.40793 11.994 3.99995C12.3895 4.59196 12.6007 5.28799 12.6007 6C12.5996 6.95444 12.2199 7.86948 11.545 8.54438C10.8702 9.21927 9.95512 9.59891 9.00068 9.6Z"
+                                                        fill="#7D7D7D" />
+                                                </svg>
+                                            </button>
+                                            <svg class="new_pass" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="20" height="20" rx="10" fill="#7D7D7D" />
+                                                <g clip-path="url(#clip0_34_4309)">
+                                                    <path
+                                                        d="M8.16166 12.1L14.5179 6.45C14.6679 6.31667 14.8429 6.25 15.0429 6.25C15.2429 6.25 15.4179 6.31667 15.5679 6.45C15.7179 6.58333 15.7929 6.74178 15.7929 6.92533C15.7929 7.10889 15.7179 7.26711 15.5679 7.4L8.68666 13.5333C8.53666 13.6667 8.36166 13.7333 8.16166 13.7333C7.96166 13.7333 7.78666 13.6667 7.63666 13.5333L4.41166 10.6667C4.26166 10.5333 4.18966 10.3751 4.19566 10.192C4.20166 10.0089 4.27991 9.85044 4.43041 9.71667C4.58091 9.58289 4.75916 9.51622 4.96516 9.51667C5.17116 9.51711 5.34916 9.58378 5.49916 9.71667L8.16166 12.1Z"
+                                                        fill="white" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_34_4309">
+                                                        <rect width="12" height="8" fill="white"
+                                                            transform="translate(4 6)" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <label for="verifyPassword">Повторите пароль</label>
+                                        <input type="password" id="verifyPassword"
+                                            placeholder="Оставьте пустым что бы не менять" />
+                                        <div class="pass-check">
+                                            <button id="toggle_button2" type="button" onclick="toggle2()">
+                                                <svg width="18" height="12" viewBox="0 0 18 12" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M17.8071 5.3475C16.8149 3.813 15.5275 2.5095 14.0845 1.57763C12.4882 0.545625 10.7257 0 8.98794 0C7.39345 0 5.82558 0.455625 4.32784 1.35413C2.80048 2.27025 1.41674 3.60862 0.214871 5.33175C0.0791917 5.52649 0.00446747 5.75717 0.000194111 5.99448C-0.00407925 6.23178 0.0622912 6.465 0.190872 6.6645C1.18124 8.21438 2.45586 9.51975 3.87635 10.4389C5.47571 11.475 7.19695 12 8.98794 12C10.7395 12 12.5058 11.4589 14.0954 10.4355C15.5376 9.50663 16.8224 8.19825 17.8109 6.651C17.935 6.45614 18.0007 6.22975 18 5.9987C17.9993 5.76765 17.9324 5.54164 17.8071 5.3475ZM9.00068 9.6C8.28868 9.6 7.59266 9.38886 7.00065 8.99329C6.40863 8.59772 5.94722 8.03547 5.67474 7.37766C5.40227 6.71985 5.33098 5.99601 5.46988 5.29768C5.60879 4.59934 5.95165 3.95789 6.45512 3.45442C6.95858 2.95095 7.60004 2.60808 8.29836 2.46917C8.99669 2.33027 9.72053 2.40156 10.3783 2.67403C11.0361 2.94651 11.5984 3.40793 11.994 3.99995C12.3895 4.59196 12.6007 5.28799 12.6007 6C12.5996 6.95444 12.2199 7.86948 11.545 8.54438C10.8702 9.21927 9.95512 9.59891 9.00068 9.6Z"
+                                                        fill="#7D7D7D" />
+                                                </svg>
+                                            </button>
+                                            <svg class="verif" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="20" height="20" rx="10" fill="#7D7D7D" />
+                                                <g clip-path="url(#clip0_34_4309)">
+                                                    <path
+                                                        d="M8.16166 12.1L14.5179 6.45C14.6679 6.31667 14.8429 6.25 15.0429 6.25C15.2429 6.25 15.4179 6.31667 15.5679 6.45C15.7179 6.58333 15.7929 6.74178 15.7929 6.92533C15.7929 7.10889 15.7179 7.26711 15.5679 7.4L8.68666 13.5333C8.53666 13.6667 8.36166 13.7333 8.16166 13.7333C7.96166 13.7333 7.78666 13.6667 7.63666 13.5333L4.41166 10.6667C4.26166 10.5333 4.18966 10.3751 4.19566 10.192C4.20166 10.0089 4.27991 9.85044 4.43041 9.71667C4.58091 9.58289 4.75916 9.51622 4.96516 9.51667C5.17116 9.51711 5.34916 9.58378 5.49916 9.71667L8.16166 12.1Z"
+                                                        fill="white" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_34_4309">
+                                                        <rect width="12" height="8" fill="white"
+                                                            transform="translate(4 6)" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-footer">
+                                <button type="submit" class="profile-btn" id="submitBtn">Сохранить</button>
+                            </div>
+                        </form>
+                </section>
+            </div>
+        </main>
+    </body>
+<script>
+    document.getElementById('avatarUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('avatarPreview').src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+    <script>
+        const phoneInput = document.getElementById('tel');
+        const maskOptions = {
+            mask: '+{7}(000)-000-00-00',
+            lazy: true,
+            placeholderChar: 'X'
+        };
+
+        const mask = IMask(phoneInput, maskOptions);
+
+        mask.value = phoneInput.value;
+    </script>
+    <script>
+        function toggle() {
+            let input_toggle = document.getElementById('toggle_button')
+            let password_input = document.getElementById('new_password')
+
+            if (password_input.type === 'password') {
+                password_input.type = 'text'
+                toggle_button.innerHTML = `
+            <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.86091 4.73684L11.4545 7.23158V7.10526C11.4545 6.47712 11.1959 5.8747 10.7356 5.43054C10.2753 4.98637 9.65099 4.73684 9 4.73684H8.86091ZM5.34273 5.36842L6.61091 6.59211C6.57 6.7579 6.54545 6.92368 6.54545 7.10526C6.54545 7.73341 6.80406 8.33582 7.26437 8.77999C7.72469 9.22416 8.34901 9.47368 9 9.47368C9.18 9.47368 9.36 9.45 9.53182 9.41053L10.8 10.6342C10.2518 10.8947 9.64636 11.0526 9 11.0526C7.91502 11.0526 6.87448 10.6367 6.10729 9.89647C5.3401 9.1562 4.90909 8.15217 4.90909 7.10526C4.90909 6.48158 5.07273 5.89737 5.34273 5.36842ZM0.818182 1.00263L2.68364 2.80263L3.05182 3.15789C1.70182 4.18421 0.638182 5.52632 0 7.10526C1.41545 10.5711 4.90909 13.0263 9 13.0263C10.2682 13.0263 11.4791 12.7895 12.5836 12.3632L12.9355 12.6947L15.3245 15L16.3636 13.9974L1.85727 0M9 3.15789C10.085 3.15789 11.1255 3.57378 11.8927 4.31405C12.6599 5.05433 13.0909 6.05836 13.0909 7.10526C13.0909 7.61053 12.9845 8.1 12.7964 8.54211L15.1936 10.8553C16.4209 9.86842 17.4027 8.57368 18 7.10526C16.5845 3.63947 13.0909 1.18421 9 1.18421C7.85455 1.18421 6.75818 1.38158 5.72727 1.73684L7.50273 3.43421C7.96909 3.26053 8.46818 3.15789 9 3.15789Z" fill="#7D7D7D"/>
+            </svg>
+            `
+            } else {
+                password_input.type = 'password'
+                toggle_button.innerHTML = `
+                                       <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17.8071 5.3475C16.8149 3.813 15.5275 2.5095 14.0845 1.57763C12.4882 0.545625 10.7257 0 8.98794 0C7.39345 0 5.82558 0.455625 4.32784 1.35413C2.80048 2.27025 1.41674 3.60862 0.214871 5.33175C0.0791917 5.52649 0.00446747 5.75717 0.000194111 5.99448C-0.00407925 6.23178 0.0622912 6.465 0.190872 6.6645C1.18124 8.21438 2.45586 9.51975 3.87635 10.4389C5.47571 11.475 7.19695 12 8.98794 12C10.7395 12 12.5058 11.4589 14.0954 10.4355C15.5376 9.50663 16.8224 8.19825 17.8109 6.651C17.935 6.45614 18.0007 6.22975 18 5.9987C17.9993 5.76765 17.9324 5.54164 17.8071 5.3475ZM9.00068 9.6C8.28868 9.6 7.59266 9.38886 7.00065 8.99329C6.40863 8.59772 5.94722 8.03547 5.67474 7.37766C5.40227 6.71985 5.33098 5.99601 5.46988 5.29768C5.60879 4.59934 5.95165 3.95789 6.45512 3.45442C6.95858 2.95095 7.60004 2.60808 8.29836 2.46917C8.99669 2.33027 9.72053 2.40156 10.3783 2.67403C11.0361 2.94651 11.5984 3.40793 11.994 3.99995C12.3895 4.59196 12.6007 5.28799 12.6007 6C12.5996 6.95444 12.2199 7.86948 11.545 8.54438C10.8702 9.21927 9.95512 9.59891 9.00068 9.6Z" fill="#7D7D7D"/>
+                                        </svg>   `
+            }
+        }
+        function toggle2() {
+            let input2_toggle = document.getElementById('toggle_button')
+            let password2_input = document.getElementById('verifyPassword')
+
+            if (password2_input.type === 'password') {
+                password2_input.type = 'text'
+                toggle_button2.innerHTML = `
+            <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.86091 4.73684L11.4545 7.23158V7.10526C11.4545 6.47712 11.1959 5.8747 10.7356 5.43054C10.2753 4.98637 9.65099 4.73684 9 4.73684H8.86091ZM5.34273 5.36842L6.61091 6.59211C6.57 6.7579 6.54545 6.92368 6.54545 7.10526C6.54545 7.73341 6.80406 8.33582 7.26437 8.77999C7.72469 9.22416 8.34901 9.47368 9 9.47368C9.18 9.47368 9.36 9.45 9.53182 9.41053L10.8 10.6342C10.2518 10.8947 9.64636 11.0526 9 11.0526C7.91502 11.0526 6.87448 10.6367 6.10729 9.89647C5.3401 9.1562 4.90909 8.15217 4.90909 7.10526C4.90909 6.48158 5.07273 5.89737 5.34273 5.36842ZM0.818182 1.00263L2.68364 2.80263L3.05182 3.15789C1.70182 4.18421 0.638182 5.52632 0 7.10526C1.41545 10.5711 4.90909 13.0263 9 13.0263C10.2682 13.0263 11.4791 12.7895 12.5836 12.3632L12.9355 12.6947L15.3245 15L16.3636 13.9974L1.85727 0M9 3.15789C10.085 3.15789 11.1255 3.57378 11.8927 4.31405C12.6599 5.05433 13.0909 6.05836 13.0909 7.10526C13.0909 7.61053 12.9845 8.1 12.7964 8.54211L15.1936 10.8553C16.4209 9.86842 17.4027 8.57368 18 7.10526C16.5845 3.63947 13.0909 1.18421 9 1.18421C7.85455 1.18421 6.75818 1.38158 5.72727 1.73684L7.50273 3.43421C7.96909 3.26053 8.46818 3.15789 9 3.15789Z" fill="#7D7D7D"/>
+            </svg>
+            `
+            } else {
+                password2_input.type = 'password'
+                toggle_button2.innerHTML = `
+                                       <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17.8071 5.3475C16.8149 3.813 15.5275 2.5095 14.0845 1.57763C12.4882 0.545625 10.7257 0 8.98794 0C7.39345 0 5.82558 0.455625 4.32784 1.35413C2.80048 2.27025 1.41674 3.60862 0.214871 5.33175C0.0791917 5.52649 0.00446747 5.75717 0.000194111 5.99448C-0.00407925 6.23178 0.0622912 6.465 0.190872 6.6645C1.18124 8.21438 2.45586 9.51975 3.87635 10.4389C5.47571 11.475 7.19695 12 8.98794 12C10.7395 12 12.5058 11.4589 14.0954 10.4355C15.5376 9.50663 16.8224 8.19825 17.8109 6.651C17.935 6.45614 18.0007 6.22975 18 5.9987C17.9993 5.76765 17.9324 5.54164 17.8071 5.3475ZM9.00068 9.6C8.28868 9.6 7.59266 9.38886 7.00065 8.99329C6.40863 8.59772 5.94722 8.03547 5.67474 7.37766C5.40227 6.71985 5.33098 5.99601 5.46988 5.29768C5.60879 4.59934 5.95165 3.95789 6.45512 3.45442C6.95858 2.95095 7.60004 2.60808 8.29836 2.46917C8.99669 2.33027 9.72053 2.40156 10.3783 2.67403C11.0361 2.94651 11.5984 3.40793 11.994 3.99995C12.3895 4.59196 12.6007 5.28799 12.6007 6C12.5996 6.95444 12.2199 7.86948 11.545 8.54438C10.8702 9.21927 9.95512 9.59891 9.00068 9.6Z" fill="#7D7D7D"/>
+                                        </svg>   `
+            }
+        }
+        function verifyPassword() {
+            let pass1 = document.getElementById("new_password").value;
+            let pass2 = document.getElementById("verifyPassword").value;
+            let submitBtn = document.getElementById('submitBtn');
+
+            if (pass1 === '' && pass2 === '') {
+                document.querySelector('.new_pass rect').style.fill = "#7D7D7D";
+                document.querySelector('.verif rect').style.fill = "#7D7D7D";
+                submitBtn.disabled = false;
+                return true;
+            }
+
+
+            if (pass1 !== '' || pass2 !== '') {
+
+                if (pass1 !== pass2) {
+                    document.querySelector('.new_pass rect').style.fill = "#7D7D7D";
+                    document.querySelector('.verif rect').style.fill = "#7D7D7D";
+                    submitBtn.disabled = true;
+                    return false;
+                } else {
+                    document.querySelector('.new_pass rect').style.fill = "green";
+                    document.querySelector('.verif rect').style.fill = "green";
+                    submitBtn.disabled = false;
+                    return true;
+                }
+            }
+        }
+
+        document.getElementById('verifyPassword').oninput = verifyPassword;
+        document.getElementById('new_password').oninput = verifyPassword;
+    </script>
+
+    <footer></footer>
+
+    </html>

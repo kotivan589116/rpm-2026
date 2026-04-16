@@ -1,0 +1,50 @@
+
+
+14.04.2026 19:57:14: 
+=== ПОДРОБНАЯ ИНФОРМАЦИЯ ОБ ОШИБКЕ ===
+Контекст: Сохранение записи
+
+--- Основное исключение ---
+Тип: Microsoft.EntityFrameworkCore.DbUpdateException
+Сообщение: An error occurred while updating the entries. See the inner exception for details.
+Стек вызовов:
+   в Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   в Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.Execute(IEnumerable`1 commandBatches, IRelationalConnection connection)
+   в Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChanges(IList`1 entries)
+   в Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(IList`1 entriesToSave)
+   в Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(DbContext _, Boolean acceptAllChangesOnSuccess)
+   в Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   в Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(Boolean acceptAllChangesOnSuccess)
+   в Microsoft.EntityFrameworkCore.DbContext.SaveChanges(Boolean acceptAllChangesOnSuccess)
+   в Microsoft.EntityFrameworkCore.DbContext.SaveChanges()
+   в barbar.Views.AddAppointment.SaveButton_Click(Object sender, RoutedEventArgs e) в C:\Users\user\Desktop\barbar\barbar\Views\AddAppointmentWindow.xaml.cs:строка 383
+
+--- Внутреннее исключение (уровень 1) ---
+Тип: MySql.Data.MySqlClient.MySqlException
+Сообщение: Data truncated for column 'Status' at row 1
+Стек:    в MySql.Data.MySqlClient.MySqlDataReader.ActivateResultSet() в /_/src/MySqlConnector/MySql.Data.MySqlClient/MySqlDataReader.cs:строка 116
+   в MySql.Data.MySqlClient.MySqlDataReader.<CreateAsync>d__95.MoveNext() в /_/src/MySqlConnector/MySql.Data.MySqlClient/MySqlDataReader.cs:строка 405
+--- Конец трассировка стека из предыдущего расположения, где возникло исключение ---
+   в System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   в System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   в System.Runtime.CompilerServices.TaskAwaiter.ValidateEnd(Task task)
+   в MySqlConnector.Core.CommandExecutor.<ExecuteReaderAsync>d__0.MoveNext() в /_/src/MySqlConnector/Core/CommandExecutor.cs:строка 62
+--- Конец трассировка стека из предыдущего расположения, где возникло исключение ---
+   в System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   в System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   в MySql.Data.MySqlClient.MySqlCommand.ExecuteDbDataReader(CommandBehavior behavior) в /_/src/MySqlConnector/MySql.Data.MySqlClient/MySqlCommand.cs:строка 210
+   в System.Data.Common.DbCommand.ExecuteReader()
+   в Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   в Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+
+--- Внутреннее исключение (уровень 2) ---
+Тип: MySql.Data.MySqlClient.MySqlException
+Сообщение: Data truncated for column 'Status' at row 1
+Стек:    в System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   в System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   в System.Threading.Tasks.ValueTask`1.get_Result()
+   в MySqlConnector.Core.ResultSet.<ReadResultSetHeaderAsync>d__2.MoveNext() в /_/src/MySqlConnector/Core/ResultSet.cs:строка 51
+
+--- DbUpdateException Details ---
+
+--------------------------------------------------------------------------------

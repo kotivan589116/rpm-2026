@@ -1,0 +1,16 @@
+2026-04-16T02:36:47.9571233+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.4.3+c252b64ad913ea9411fc5d17bfd5580d2d061497
+2026-04-16T02:36:47.9667389+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-04-16T02:36:47.9676592+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-04-16T02:36:47.9676641+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 02:36:47.937
+2026-04-16T02:36:47.9687973+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 114492
+2026-04-16T02:36:47.9689009+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 8.0.15
+2026-04-16T02:36:47.9689181+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.15\System.Private.CoreLib.dll
+2026-04-16T02:36:47.9689296+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-04-16T02:36:47.9689315+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\Ivan\Downloads\barbar\barbar\barbar4\TestProject1\bin\Debug\net8.0\TestProject1.dll
+2026-04-16T02:36:47.9690898+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\Ivan\Downloads\barbar\barbar\barbar4\TestProject1\bin\Debug\net8.0\Log --results-directory C:\Users\Ivan\Downloads\barbar\barbar\barbar4\TestResults --client-port 52788'
+2026-04-16T02:36:47.9700357+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-04-16T02:36:47.9879001+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-04-16T02:36:47.9909448+00:00 Microsoft.Testing.Platform.Configurations.JsonConfigurationSource+JsonConfigurationProvider INFORMATION Config file 'C:\Users\Ivan\Downloads\barbar\barbar\barbar4\TestProject1\bin\Debug\net8.0\TestProject1.testconfig.json' not found.
+2026-04-16T02:36:47.9920062+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable:  VSTest mode: False
+2026-04-16T02:36:48.1033305+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: 'MSTest.Sdk' Version: '3.6.4' DisplayName: 'MSTest' Description: 'MSTest Framework for Microsoft Testing Platform'
+2026-04-16T02:36:48.2043619+00:00 Microsoft.Testing.Extensions.VSTestBridge.ObjectModel.MessageLoggerAdapter INFORMATION Включена параллелизация тестов для C:\Users\Ivan\Downloads\barbar\barbar\barbar4\TestProject1\bin\Debug\net8.0\TestProject1.dll (рабочие роли: 12, область: MethodLevel)

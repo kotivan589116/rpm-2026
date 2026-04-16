@@ -1,0 +1,89 @@
+<%- include('../partials/header') %>
+<body>
+    <main>
+        <div class="container">
+            <section class="center">
+                <div>
+                <div class="appointment">
+                    <a href="/user/appointment/select-master/<%= appointment.id %>">
+                    <div class="sel-master flex">
+                        <div class="user-info flex">
+                            <img src="<%= (appointment.master_avatar) || '/img/profile.png' %>" alt="">
+                            <div class="master-info select-app">
+                                <%= appointment.master_name ? appointment.master_name : 'Выбрать мастера' %>
+                                <% if (appointment.master_name) { %>
+                                    <div class="select-info">Выбран мастер</div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <% if (appointment.master_name) { %>
+                            <form action="/user/appointment/dselect-master/<%= appointment.id %>" method="post">
+                                <button type="submit" class="delete-info">
+                                    <img src="/img/close.svg" alt="">
+                                </button>
+                            </form>
+                        <% } %>
+                    </div>
+                    </a>
+                    <a href="/user/appointment/select-ysluga/<%= appointment.id %>">
+                    <div class="sel-ysl flex">
+                        <div class="flex">
+                            <img src="/img/cut.png" alt="">
+                            <div class="select-app">
+                                <%= (appointment.service_name) || 'Выбрать услугу' %>
+                                <% if (appointment.service_name) { %>
+                                    <div class="select-info">Услуга выбрана</div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <% if (appointment.service_name) { %>
+                            <form action="/user/appointment/dselect-ysluga/<%= appointment.id %>" method="post">
+                                <button type="submit" class="delete-info">
+                                    <img src="/img/close.svg" alt="">
+                                </button>
+                            </form>
+                        <% } %>
+                    </div>
+                    </a>
+                    <a href="/user/appointment/select-date/<%= appointment.id %>">
+                    <div class="sel-date flex">
+                        <div class="flex">
+                            <img src="/img/calendar.png" alt="">
+                            <div class="select-app">
+                                <%= (appointment.appointment_date) 
+                                ? `${new Date(appointment.appointment_date).toLocaleDateString('ru-RU')} в ${appointment.appointment_time}` 
+                                : 'Выбрать дату и время' 
+                                %>
+                                <% if (appointment.appointment_date) { %>
+                                    <div class="select-info">Дата выбрана</div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <% if (appointment.appointment_date && appointment.appointment_time) { %>
+                            <form action="/user/appointment/dselect-date/<%= appointment.id %>" method="post">
+                                <button type="submit" class="delete-info">
+                                    <img src="/img/close.svg" alt="">
+                                </button>
+                            </form>
+                        <% } %>
+                    </div>
+                    </a>
+                </div>
+                <% 
+                    const isAllFieldsFilled = appointment.master_name && 
+                                              appointment.service_name && 
+                                              appointment.appointment_date && 
+                                              appointment.appointment_time;
+                %>
+                
+                <form action="/user/appointment/add/<%= appointment.id %>" method="post">
+                    <button class="app-addBtn" type="submit" <%= !isAllFieldsFilled ? 'disabled' : '' %>>
+                        Записаться
+                    </button>
+                </form>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+<%- include('../partials/footer') %>
